@@ -19,7 +19,22 @@ ROUTES = ("", "products/", "about/")
 NAV_ROUTES = ("", "research/", "products/", "about/")
 ENGINEERING_ROUTE = "engineering/"
 LEGAL_ROUTES = ("privacy", "terms")
-LEGAL_UPDATED = "2026-11-27"
+LEGAL_UPDATED = "2026-12-08"
+SITE_UPDATED = "2026-12-08"
+OG_IMAGE = "assets/og.png"
+LOGO = "apple-touch-icon.png"
+# Company profiles shown in the footer and listed as sameAs in structured data.
+# Add the LinkedIn company page here once it exists.
+ORG_PROFILES = (
+    ("GitHub", "https://github.com/AlephTX"),
+)
+ADDRESS = {
+    "streetAddress": "Hong Kong Industrial Building, 444-452 Des Voeux Road West",
+    "addressLocality": "Sai Wan",
+    "addressRegion": "Hong Kong",
+    "addressCountry": "HK",
+}
+SITEMAP = {}
 PROJECTS = (
     ("aleph", "aleph-tx", "AlephTX", "https://github.com/AlephTX/aleph-tx",
      "raw/refs/heads/main/docs/QUICKSTART.md", "commit/5fe4251ce09341c6a6148571ab5b8606065db928", "tree/main/docs"),
@@ -45,12 +60,18 @@ COPY = {
         "skip": "Skip to content",
         "nav_label": "Site navigation",
         "footer": {
-            "summary": "Research and software for on-chain markets.",
+            "summary": "Programmatic trading software for on-chain markets.",
             "contact": "Contact",
             "address_label": "Hong Kong address",
             "address": "Hong Kong Industrial Building, 444-452 Des Voeux Road West, Sai Wan, Hong Kong",
             "copyright": "© 2026 AlphaWink. All rights reserved.",
             "links": "Site information",
+        },
+        "not_found": {
+            "title": "Page not found",
+            "intro": "This address does not match a page on alphawink.com. It may have moved when we reorganised the site.",
+            "home": "Go to the homepage",
+            "products": "Products",
         },
         "legal": {
             "updated": "Last updated",
@@ -67,17 +88,19 @@ COPY = {
             "moved": "This report is now part of the full investigation.",
         },
         "alpha": {
-            "label": "Web3 infrastructure · Early stage",
-            "title": "Infrastructure for <span>on-chain markets</span>",
-            "intro": "AlphaWink builds Web3 data infrastructure for quantitative research. Our tools capture activity from decentralized markets, retain the evidence and replay it to study liquidity and execution.",
+            "title_tag": "AlphaWink · Trading software for on-chain markets",
+            "label": "Programmatic trading · Open source",
+            "title": "Trading software for <span>on-chain markets</span>",
+            "intro": "AlphaWink builds programmatic trading software and on-chain market data infrastructure. Our open-source tools capture, archive and replay decentralized market activity so traders can research liquidity and run supervised execution.",
             "browse": "Explore products",
             "contact": "Contact us",
             "featured": "Selected research",
-            "method": "From data to evidence",
+            "method": "From market data to execution",
             "steps": (
-                ("Capture market events", "Stream order books and trades from decentralized markets.", "WebSocket feeds"),
-                ("Preserve the evidence", "Archive timestamped events, chain state and transaction receipts.", "Block hash · SHA-256"),
-                ("Replay and simulate", "Reconstruct liquidity and test execution assumptions from retained inputs.", "Arrival-ordered tapes"),
+                ("Capture market events", "Stream order books, trades and funding from decentralized venues.", "WebSocket feeds"),
+                ("Archive the evidence", "Seal timestamped events, chain state and transaction receipts.", "Block hash · SHA-256"),
+                ("Replay and simulate", "Rebuild liquidity in arrival order and test fills before trading.", "Arrival-ordered tapes"),
+                ("Execute under limits", "Place supervised orders with separate keys, journals and a stop state.", "Risk gates · STOP"),
             ),
             "feed": "Research notes",
             "filters": {"all": "All", "markets": "Market mechanics", "data": "Robotics data", "tools": "Research methods"},
@@ -86,21 +109,22 @@ COPY = {
             "risk": "What to watch",
         },
         "products": {
-            "title": "Systems for <span>on-chain research</span>",
-            "intro": "AlephTX records and replays how perpetual markets trade. Oasis Agent reconstructs on-chain decisions and checks risk independently before execution.",
+            "title": "Trading systems <span>you run yourself</span>",
+            "intro": "AlephTX captures, replays and trades perpetual futures markets under supervision. Oasis Agent reconstructs on-chain decisions and checks risk before execution. Both are open source and deploy on your own infrastructure.",
             "source": "View on GitHub",
             "start": "Quickstart",
             "changes": "Recent work",
             "commit": "View change",
             "docs": "Technical documentation",
-            "roadmap": "Infrastructure roadmap",
+            "roadmap": "Roadmap",
             "directions": (
-                ("Market data infrastructure", "We plan to use cloud object storage for reproducible event archives and compute workers for parallel replay and simulation."),
-                ("Multimodal data R&D", "We’re exploring versioned data pipelines for AI that retain source provenance and validation results. GPU batch processing is a future research direction."),
+                ("Now · Open source", "Both products are public on GitHub. Traders deploy them on their own servers and keep their own keys and funds."),
+                ("Next · Hosted version", "We run the software in supervised live trading on our own accounts first. Once the strategies hold up, we plan a hosted version for individual traders."),
+                ("Infrastructure", "We are moving capture and execution to cloud regions in Tokyo, close to venue servers. Event archives go to object storage, and replay runs on parallel compute workers."),
             ),
             "access_title": "Work with AlphaWink",
-            "access_intro": "Developing research workflows for on-chain markets? Tell us which data sources or replay tools you need.",
-            "access": "Request early access",
+            "access_intro": "Running AlephTX or Oasis Agent yourself, or interested in the hosted version? Tell us which venues and data sources you need.",
+            "access": "Contact the team",
             "aleph": {
                 "topic": "Perpetual futures",
                 "summary": "Multi-venue order books, causal replay and supervised execution in Rust and Go.",
@@ -121,7 +145,7 @@ COPY = {
                     ("Replay", "Compile events in arrival order, model the fills on each leg and attribute fees, funding and post-fill markouts."),
                     ("Execute with supervision", "Track orders and journal recovery. Maker, cancel and taker lanes use separate signing credentials and nonce tracking."),
                 ),
-                "scope": "The supervised mode supports Lighter market making and a separately gated Hyperliquid hedge. Paper trading keeps quantitative profit, hedge arbitrage and incentive turnover in separate ledgers.",
+                "scope": "The supervised mode supports Lighter market making and a separately gated Hyperliquid hedge. Paper trading keeps strategy P&L, hedge results and venue incentives in separate ledgers.",
                 "recent": "The market-making replay now captures common price shocks across venues, recovery and attribution for risk-reducing bids.",
             },
             "oasis": {
@@ -150,10 +174,23 @@ COPY = {
         },
         "about": {
             "title": "About AlphaWink",
-            "intro": "AlphaWink is an early-stage technology and infrastructure R&D project. We develop data pipelines, low-latency analysis software and reproducible research tools for decentralized markets.",
+            "intro": "AlphaWink is a software company that builds programmatic trading software and on-chain market data infrastructure. We are based in Hong Kong and self-funded.",
+            "company_title": "What we do",
+            "company": (
+                "We build software that captures order books, trades and chain state from decentralized markets, archives that data with verifiable hashes and replays it in the order it arrived. Traders use the replays to research liquidity and test execution before they risk capital.",
+                "Our products are open source. Traders deploy them on their own infrastructure, with their own keys and funds. We run the same software in supervised live trading on our own accounts. Once the strategies hold up in live trading, we plan a hosted version for individual traders.",
+            ),
+            "facts": (
+                ("Company", "AlphaWink"),
+                ("Based in", "Hong Kong"),
+                ("Funding", "Self-funded"),
+                ("Products", "AlephTX · Oasis Agent"),
+                ("Contact", CONTACT),
+            ),
+            "facts_label": "Company facts",
             "founder": "Founder · Neo",
-            "founder_intro": "My engineering work spans embodied AI data platforms and AI infrastructure, including workflows that turn multimodal robot data into datasets teams can validate and reuse.",
-            "scope": "AlphaWink builds research software and publishes technical analysis. Visitors use the tools in their own environments. AlphaWink does not operate an exchange, hold customer assets or manage funds on behalf of others.",
+            "founder_intro": "I lead engineering at AlphaWink. Before AlphaWink, I built embodied AI data platforms and AI infrastructure, including workflows that turn multimodal robot data into datasets teams can validate and reuse.",
+            "scope": "AlphaWink builds trading software and publishes technical research. AlphaWink does not operate an exchange, hold customer assets, manage funds on behalf of others or provide investment advice.",
             "contact": "Contact AlphaWink",
             "github": "GitHub profile",
             "work_areas": (
@@ -187,12 +224,16 @@ COPY = {
         "skip": "跳到正文",
         "nav_label": "网站导航",
         "footer": {
-            "summary": "面向链上市场的研究与软件。",
+            "summary": "面向链上市场的程序化交易软件。",
             "contact": "联系邮箱",
             "address_label": "香港地址",
             "address": "香港西环德辅道西444-452号香港工业大厦",
             "copyright": "© 2026 AlphaWink. 保留所有权利。",
             "links": "站点信息",
+        },
+        "not_found": {
+            "intro": "这个地址没有对应的页面，可能在网站调整时已经移动。",
+            "home": "中文首页",
         },
         "legal": {
             "updated": "最后更新",
@@ -209,17 +250,19 @@ COPY = {
             "moved": "这篇报告已并入完整研究。",
         },
         "alpha": {
-            "label": "Web3 基础设施 · 早期研发",
-            "title": "为链上市场<span>构建数据基础设施</span>",
-            "intro": "AlphaWink 为 Web3 量化研究开发数据基础设施。我们的工具采集去中心化市场数据，保留原始证据，再通过回放研究流动性与执行。",
+            "title_tag": "AlphaWink · 面向链上市场的交易软件",
+            "label": "程序化交易 · 开源软件",
+            "title": "为链上市场<span>构建交易软件</span>",
+            "intro": "AlphaWink 开发程序化交易软件与链上行情数据基础设施。我们的开源工具采集、归档并回放去中心化市场的行情，帮助交易者研究流动性，并在受控条件下执行交易。",
             "browse": "查看产品",
             "contact": "联系我们",
             "featured": "研究选读",
-            "method": "从数据到证据",
+            "method": "从行情数据到执行",
             "steps": (
-                ("实时采集", "持续采集去中心化市场的订单簿与公开成交。", "WebSocket 行情"),
-                ("保留证据", "归档带时间戳的事件、链上状态和交易回执。", "区块哈希 · SHA-256"),
-                ("回放与模拟", "基于留存数据还原流动性，检验执行假设。", "按到达顺序记录"),
+                ("实时采集", "持续采集去中心化市场的订单簿、公开成交与资金费率。", "WebSocket 行情"),
+                ("归档证据", "封存带时间戳的事件、链上状态和交易回执。", "区块哈希 · SHA-256"),
+                ("回放与模拟", "按数据到达顺序还原流动性，在交易前检验成交假设。", "按到达顺序记录"),
+                ("受控执行", "以分离的密钥、执行日志和停止状态下单。", "风控闸门 · STOP"),
             ),
             "feed": "研究笔记",
             "filters": {"all": "全部", "markets": "市场机制", "data": "机器人数据", "tools": "研究方法"},
@@ -228,21 +271,22 @@ COPY = {
             "risk": "需要留意",
         },
         "products": {
-            "title": "为链上研究<span>构建的系统</span>",
-            "intro": "AlephTX 记录并回放永续合约市场。Oasis Agent 用原始证据复盘链上决策，在执行前独立校验风险。",
+            "title": "自主部署的<span>交易系统</span>",
+            "intro": "AlephTX 采集、回放永续合约行情，并在监督下执行交易。Oasis Agent 用原始证据复盘链上决策，在执行前校验风险。两者均已开源，部署在你自己的基础设施上。",
             "source": "GitHub 源码",
             "start": "快速开始",
             "changes": "近期更新",
             "commit": "查看提交",
             "docs": "技术文档",
-            "roadmap": "基础设施路线图",
+            "roadmap": "路线图",
             "directions": (
-                ("市场数据基础设施", "计划用云对象存储保存可复现的事件归档，并以计算集群并行运行回放和模拟。"),
-                ("多模态数据研发", "探索面向 AI 的数据流水线，保留数据来源、版本和校验结果。GPU 批处理是后续的研发方向。"),
+                ("现在 · 开源", "两款产品均在 GitHub 公开。交易者部署在自己的服务器上，密钥和资金由自己掌管。"),
+                ("下一步 · 托管版本", "我们先用自有账户在监督下实盘运行这些软件。策略经过实盘检验后，再推出面向个人交易者的托管版本。"),
+                ("基础设施", "行情采集与执行将迁到东京的云区域，靠近交易平台的服务器。事件归档存入对象存储，回放在并行计算节点上运行。"),
             ),
             "access_title": "与 AlphaWink 联系",
-            "access_intro": "如果你在搭建链上市场的研究流程，欢迎告诉我们你需要哪些数据源或回放能力。",
-            "access": "申请提前体验",
+            "access_intro": "如果你在自己部署 AlephTX 或 Oasis Agent，或对托管版本感兴趣，欢迎告诉我们你需要哪些交易平台和数据源。",
+            "access": "联系团队",
             "aleph": {
                 "topic": "永续合约",
                 "summary": "跨平台订单簿、因果回放与受监督执行，核心由 Rust 和 Go 实现。",
@@ -263,7 +307,7 @@ COPY = {
                     ("回放", "按数据实际到达顺序重放，建模两腿成交，再核算手续费、资金费与成交后的价格偏移。"),
                     ("受监督执行", "追踪订单与恢复日志。挂单、撤单和吃单使用分离的签名密钥与 nonce 跟踪。"),
                 ),
-                "scope": "受监督模式支持 Lighter 做市，Hyperliquid 对冲单独授权。纸面研究将量化收益、对冲套利与激励周转分别记账。",
+                "scope": "受监督模式支持 Lighter 做市，Hyperliquid 对冲单独授权。纸面交易将策略盈亏、对冲结果与平台激励分别记账。",
                 "recent": "做市回放新增跨市场共同价格冲击的触发与恢复判断，并为降低敞口的买单补上成交归因。",
             },
             "oasis": {
@@ -292,10 +336,23 @@ COPY = {
         },
         "about": {
             "title": "关于 AlphaWink",
-            "intro": "AlphaWink 是一个处于早期阶段的技术与基础设施研发项目。我们面向去中心化市场开发数据管线、低延迟分析软件和可复现的研究工具。",
+            "intro": "AlphaWink 是一家开发程序化交易软件与链上行情数据基础设施的软件公司，总部位于香港，目前由创始团队自筹资金运营。",
+            "company_title": "我们做什么",
+            "company": (
+                "我们开发的软件从去中心化市场采集订单簿、成交和链上状态，用可校验的哈希归档，再按数据实际到达的顺序回放。交易者用这些回放研究流动性，在投入资金前检验执行方案。",
+                "我们的产品已开源。交易者部署在自己的基础设施上，使用自己的密钥和资金。我们也用自有账户在监督下实盘运行同一套软件。策略经过实盘检验后，我们计划推出面向个人交易者的托管版本。",
+            ),
+            "facts": (
+                ("公司", "AlphaWink"),
+                ("所在地", "香港"),
+                ("资金", "自筹资金"),
+                ("产品", "AlephTX · Oasis Agent"),
+                ("联系", CONTACT),
+            ),
+            "facts_label": "公司信息",
             "founder": "创始人 · Neo",
-            "founder_intro": "我的工程工作涵盖具身智能数据平台与 AI 基础设施，包括将多模态机器人数据处理成可校验、可复用的数据集。",
-            "scope": "AlphaWink 开发研究软件并发布技术分析，使用者在自己的环境中运行工具。AlphaWink 不运营交易所，不托管客户资产，也不提供代客资金管理。",
+            "founder_intro": "我负责 AlphaWink 的工程。此前，我搭建过具身智能数据平台与 AI 基础设施，包括将多模态机器人数据处理成可校验、可复用的数据集。",
+            "scope": "AlphaWink 开发交易软件并发布技术研究。AlphaWink 不运营交易所，不托管客户资产，不提供代客资金管理，也不提供投资建议。",
             "contact": "联系 AlphaWink",
             "github": "GitHub 主页",
             "work_areas": (
@@ -652,7 +709,21 @@ def about(locale, here, notes):
       </div>
     </section>"""
     contact = f'<a class="text-link" href="mailto:{CONTACT}">{copy["contact"]} <span aria-hidden="true">↗</span></a>'
+    company = "".join(f"<p>{paragraph}</p>" for paragraph in copy["company"])
+    def fact_value(value):
+        return f'<a href="mailto:{value}">{value}</a>' if value == CONTACT else value
+
+    facts = "".join(
+        f"<div><dt>{label}</dt><dd>{fact_value(value)}</dd></div>" for label, value in copy["facts"]
+    )
     return page_intro(copy["title"], copy["intro"], extra=contact) + f"""
+    <section class="section company-section" aria-labelledby="company-title">
+      <div class="editorial-split">
+        <h2 id="company-title">{copy["company_title"]}</h2>
+        <div class="company-copy">{company}</div>
+      </div>
+      <dl class="company-facts" aria-label="{copy["facts_label"]}">{facts}</dl>
+    </section>
     <section class="section founder-section" aria-labelledby="founder-title">
       <div class="editorial-split">
         <h2 id="founder-title">{copy["founder"]}</h2>
@@ -700,7 +771,7 @@ def render(locale, page, notes, reports):
     else:
         engineering_notes = [note for note in notes if note["category"] == "data"]
         body = about(locale, here, engineering_notes)
-    write_page(locale, path, name, description, body)
+    write_page(locale, path, name, description, body, title=section.get("title_tag"))
 
 
 def write_legal_pages(locale):
@@ -716,14 +787,59 @@ def write_legal_pages(locale):
         write_page(locale, f"{page}/", title, description, body)
 
 
-def write_page(locale, path, name, description, body, *, redirect=None):
+def structured_data(locale, path):
+    """JSON-LD describing the company, the site and, on Products, the software."""
+    lang = "zh-Hans" if locale == "zh" else "en"
+    organization = {
+        "@type": "Organization",
+        "@id": f"{SITE_URL}/#organization",
+        "name": "AlphaWink",
+        "url": f"{SITE_URL}/",
+        "logo": f"{SITE_URL}/{LOGO}",
+        "email": CONTACT,
+        "description": re.sub(r"<[^>]+>", "", COPY["en"]["alpha"]["intro"]),
+        "address": {"@type": "PostalAddress", **ADDRESS},
+        "sameAs": [url for _, url in ORG_PROFILES],
+        "founder": {"@type": "Person", "name": "Neo", "url": GITHUB},
+    }
+    graph = [
+        organization,
+        {
+            "@type": "WebSite",
+            "@id": f"{SITE_URL}/#website",
+            "name": "AlphaWink",
+            "url": f"{SITE_URL}/",
+            "inLanguage": ["en", "zh-Hans"],
+            "publisher": {"@id": f"{SITE_URL}/#organization"},
+        },
+    ]
+    if path == "products/":
+        for key, slug, name, repo, *_ in PROJECTS:
+            graph.append({
+                "@type": "SoftwareApplication",
+                "name": name,
+                "url": f"{SITE_URL}/{'zh/' if locale == 'zh' else ''}products/#{slug}",
+                "codeRepository": repo,
+                "applicationCategory": "FinanceApplication",
+                "operatingSystem": "Linux, macOS",
+                "isAccessibleForFree": True,
+                "description": COPY[locale]["products"][key]["summary"],
+                "inLanguage": lang,
+                "publisher": {"@id": f"{SITE_URL}/#organization"},
+            })
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
+    return data.replace("</", "<\\/")
+
+
+def write_page(locale, path, name, description, body, *, redirect=None, title=None, indexed=True, not_found=False):
     copy = COPY[locale]
     lang = "zh-Hans" if locale == "zh" else "en"
     route = ("zh/" if locale == "zh" else "") + path
-    root = "../" * route.count("/") or "./"
+    # GitHub Pages serves 404.html at any depth, so that page links from the site root.
+    root = "/" if not_found else "../" * route.count("/") or "./"
     here = root + ("zh/" if locale == "zh" else "")
     other_lang, other_label = ("en", "English") if locale == "zh" else ("zh-Hans", "中文")
-    other = root + ("zh/" if locale == "en" else "") + path
+    other = root + ("zh/" if locale == "en" else "") + ("" if not_found else path)
     current = {path: ' aria-current="page"'}
     if path.startswith("research/") and path != "research/":
         current["research/"] = ' aria-current="location"'
@@ -740,28 +856,55 @@ def write_page(locale, path, name, description, body, *, redirect=None):
         f'        <a href="{here}{page}/"{current.get(page + "/", "")}>{copy["legal"][page][0]}</a>'
         for page in LEGAL_ROUTES
     )
+    profiles = " · ".join(
+        f'<a href="{url}">{label} <span aria-hidden="true">↗</span></a>' for label, url in ORG_PROFILES
+    )
     canonical = f"{SITE_URL}/{route}"
+    page_title = title or f"{name} / AlphaWink"
     redirect_head = ""
     if redirect:
         target = escape(redirect, quote=True)
         redirect_head = f'\n  <meta http-equiv="refresh" content="0; url={target}">'
         canonical = urljoin(canonical, redirect.split("#", 1)[0])
+        indexed = False
+    alternates = ""
+    if indexed:
+        SITEMAP.setdefault(path, {})[locale] = route
+        alternates = "".join(
+            f'\n  <link rel="alternate" hreflang="{code}" href="{SITE_URL}/{prefix}{path}">'
+            for code, prefix in (("en", ""), ("zh-Hans", "zh/"), ("x-default", ""))
+        )
+    head_links = f'\n  <link rel="canonical" href="{canonical}">{alternates}' if not not_found else ""
+    meta_description = escape(description, quote=True)
+    og_locale = "zh_CN" if locale == "zh" else "en_US"
+    robots = "" if indexed else '\n  <meta name="robots" content="noindex, follow">'
+    social = f"""
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AlphaWink">
+  <meta property="og:title" content="{escape(page_title, quote=True)}">
+  <meta property="og:description" content="{meta_description}">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:image" content="{SITE_URL}/{OG_IMAGE}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="{og_locale}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{structured_data(locale, path)}</script>""" if indexed else ""
     html = f"""<!-- Copyright 2025 vimday; SPDX-License-Identifier: Apache-2.0 -->
 <!doctype html>
 <html lang="{lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{escape(description, quote=True)}">
-  <meta name="theme-color" content="#fcfcfa">
-  <title>{escape(name)} / AlphaWink</title>
+  <meta name="description" content="{meta_description}">
+  <meta name="theme-color" content="#fcfcfa">{robots}
+  <title>{escape(page_title)}</title>
   <link rel="icon" href="{root}{ASSETS["favicon.ico"]}" sizes="16x16 32x32 48x48" type="image/x-icon">
   <link rel="icon" href="{root}{ASSETS["favicon-32x32.png"]}" sizes="32x32" type="image/png">
   <link rel="icon" href="{root}{ASSETS["favicon-96x96.png"]}" sizes="96x96" type="image/png">
   <link rel="apple-touch-icon" href="{root}{ASSETS["apple-touch-icon.png"]}" sizes="180x180">
   <link rel="stylesheet" href="{root}{ASSETS["assets/site.css"]}">
-  <link rel="canonical" href="{canonical}">
-  <link rel="alternate" hreflang="{other_lang}" href="{other}">{redirect_head}
+{head_links}{redirect_head}{social}
 </head>
 <body>
   <a class="skip" href="#main">{copy["skip"]}</a>
@@ -791,6 +934,7 @@ def write_page(locale, path, name, description, body, *, redirect=None):
       <div>
         <p class="footer-label">{footer["contact"]}</p>
         <a href="mailto:{CONTACT}">{CONTACT}</a>
+        <p class="footer-profiles">{profiles}</p>
       </div>
       <div>
         <p class="footer-label">{footer["address_label"]}</p>
@@ -809,9 +953,57 @@ def write_page(locale, path, name, description, body, *, redirect=None):
 </body>
 </html>
 """
+    if not_found:
+        (ROOT / "404.html").write_text(html, encoding="utf-8")
+        return
     destination = ROOT / route
     destination.mkdir(parents=True, exist_ok=True)
     (destination / "index.html").write_text(html, encoding="utf-8")
+
+
+def write_not_found():
+    """One 404.html serves every missing path, so it carries an English page with a Chinese line."""
+    copy = COPY["en"]["not_found"]
+    zh = COPY["zh"]["not_found"]
+    extra = (
+        f'<p class="intro" lang="zh-Hans">{zh["intro"]}</p>'
+        f'<p class="not-found-links"><a class="hero-link" href="/">{copy["home"]} <span aria-hidden="true">→</span></a>'
+        f'<a class="text-link" href="/products/">{copy["products"]} <span aria-hidden="true">→</span></a>'
+        f'<a class="text-link" href="/zh/" lang="zh-Hans" hreflang="zh-Hans">{zh["home"]} <span aria-hidden="true">→</span></a></p>'
+    )
+    write_page("en", "404/", copy["title"], copy["intro"],
+               page_intro(copy["title"], copy["intro"], extra=extra), indexed=False, not_found=True)
+
+
+def write_crawler_files():
+    """robots.txt allows every crawler; sitemap.xml lists each indexed page with its translation."""
+    (ROOT / "robots.txt").write_text(
+        f"# AlphaWink welcomes crawlers. Contact: {CONTACT}\n"
+        "User-agent: *\n"
+        "Allow: /\n"
+        f"\nSitemap: {SITE_URL}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+    entries = []
+    for path in sorted(SITEMAP, key=lambda item: (item.count("/"), item)):
+        routes = SITEMAP[path]
+        links = "".join(
+            f'\n    <xhtml:link rel="alternate" hreflang="{code}" href="{SITE_URL}/{routes[locale]}"/>'
+            for locale, code in (("en", "en"), ("zh", "zh-Hans"))
+            if locale in routes
+        )
+        for locale in ("en", "zh"):
+            if locale in routes:
+                entries.append(
+                    f"  <url>\n    <loc>{SITE_URL}/{routes[locale]}</loc>\n    <lastmod>{SITE_UPDATED}</lastmod>{links}\n  </url>"
+                )
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + "\n".join(entries)
+        + "\n</urlset>\n",
+        encoding="utf-8",
+    )
 
 
 if __name__ == "__main__":
@@ -836,3 +1028,5 @@ if __name__ == "__main__":
                 link = f'<a class="text-link" href="{target}">{escape(fields["title"])}</a>'
                 body = page_intro(label, "", extra=link)
                 write_page(locale, f'research/{previous["from"]}/', fields["title"], label, body, redirect=target)
+    write_not_found()
+    write_crawler_files()

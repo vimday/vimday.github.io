@@ -1,0 +1,5 @@
+# AlphaWink welcomes crawlers. Contact: hi@alphawink.com
+User-agent: *
+Allow: /
+
+Sitemap: https://alphawink.com/sitemap.xml
