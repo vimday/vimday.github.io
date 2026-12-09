@@ -20,7 +20,8 @@ NAV_ROUTES = ("", "research/", "products/", "about/")
 ENGINEERING_ROUTE = "engineering/"
 LEGAL_ROUTES = ("privacy", "terms")
 LEGAL_UPDATED = "2026-12-08"
-SITE_UPDATED = "2026-12-08"
+SITE_UPDATED = "2026-12-09"
+SECURITY_TXT_EXPIRES = "2027-12-01T00:00:00Z"
 OG_IMAGE = "assets/og.png"
 LOGO = "apple-touch-icon.png"
 # Company profiles shown in the footer and listed as sameAs in structured data.
@@ -37,10 +38,16 @@ ADDRESS = {
 SITEMAP = {}
 PROJECTS = (
     ("aleph", "aleph-tx", "AlephTX", "https://github.com/AlephTX/aleph-tx",
-     "raw/refs/heads/main/docs/QUICKSTART.md", "commit/5fe4251ce09341c6a6148571ab5b8606065db928", "tree/main/docs"),
+     "blob/main/docs/QUICKSTART.md", "commit/7d3e8e4e58b066eddd92a05bbd65b91ccab307cc", "tree/main/docs"),
     ("oasis", "oasis-agent", "Oasis Agent", "https://github.com/vimday/oasis-agent",
-     "#quickstart", "commit/13acce072dfdfeb98e0cb2b0ad5af55308df997d", "tree/main/docs"),
+     "#quickstart", "commit/784d7b81343641407c232afe77556a3bc34a7109", "tree/main/docs"),
 )
+# Repository facts shown on Products. Refresh with `git rev-list --count origin/main`.
+REPO_FACTS_AS_OF = "2026-12-09"
+REPO_FACTS = {
+    "aleph": {"commits": "540+", "since": "2026-02", "languages": "Rust · Go · Python", "license": "MIT"},
+    "oasis": {"commits": "450+", "since": "2026-09", "languages": "Python · Solidity · Rust", "license": None},
+}
 ASSETS = {
     path: f"{path}?v={sha256((ROOT / path).read_bytes()).hexdigest()[:10]}"
     for path in (
@@ -110,15 +117,17 @@ COPY = {
         },
         "products": {
             "title": "Trading systems <span>you run yourself</span>",
-            "intro": "AlephTX captures, replays and trades perpetual futures markets under supervision. Oasis Agent reconstructs on-chain decisions and checks risk before execution. Both are open source and deploy on your own infrastructure.",
+            "intro": "AlephTX captures, replays and trades perpetual futures markets under supervision. Oasis Agent reconstructs on-chain decisions and checks risk before execution. Both are public on GitHub and deploy on your own infrastructure.",
             "source": "View on GitHub",
             "start": "Quickstart",
             "changes": "Recent work",
             "commit": "View change",
+            "facts_label": "Repository",
+            "facts": ("Commits", "Since", "Languages", "License"),
             "docs": "Technical documentation",
             "roadmap": "Roadmap",
             "directions": (
-                ("Now · Open source", "Both products are public on GitHub. Traders deploy them on their own servers and keep their own keys and funds."),
+                ("Now · Self-hosted", "AlephTX is MIT-licensed and Oasis Agent’s source is public on GitHub. Traders deploy them on their own servers and keep their own keys and funds."),
                 ("Next · Hosted version", "We run the software in supervised live trading on our own accounts first. Once the strategies hold up, we plan a hosted version for individual traders."),
                 ("Infrastructure", "We are moving capture and execution to cloud regions in Tokyo, close to venue servers. Event archives go to object storage, and replay runs on parallel compute workers."),
             ),
@@ -127,30 +136,30 @@ COPY = {
             "access": "Contact the team",
             "aleph": {
                 "topic": "Perpetual futures",
-                "summary": "Multi-venue order books, causal replay and supervised execution in Rust and Go.",
+                "summary": "Market data capture, causal replay and supervised execution for perpetual futures venues, written in Rust and Go.",
                 "architecture": {
                     "title": "Replay what the strategy could know",
-                    "summary": "An analysis query wants a convenient view of market events. A simulation needs the exact order and timing in which inputs became available, including gaps. AlephTX keeps distinct representations for those two jobs.",
-                    "detail": "The live path connects a Go WebSocket feeder to Rust over versioned shared memory. A separate capture path seals raw events with SHA-256 and produces Parquet partitions for queries and arrival-ordered replay tapes for simulation.",
+                    "summary": "An analysis query wants a convenient view of market events. A simulation needs the order and timing in which each input became available, gaps included. AlephTX keeps a separate representation for each job.",
+                    "detail": "The live path connects a Go WebSocket feeder to the Rust engine over versioned shared memory. A separate capture path records when each event arrived, seals raw files with SHA-256 manifests and produces Parquet partitions for queries and arrival-ordered tapes for replay.",
                     "steps": ("Go WebSocket feeder", "Versioned shared memory", "Rust strategy engine"),
                     "flow": "Live data path",
                     "links": (
-                        ("IPC protocol", "https://github.com/AlephTX/aleph-tx/raw/refs/heads/main/docs/DUAL_TRACK_IPC.md"),
-                        ("Data and replay design", "https://github.com/AlephTX/aleph-tx/raw/refs/heads/main/docs/QUANT_DATA_LAKEHOUSE.md"),
+                        ("IPC protocol", "https://github.com/AlephTX/aleph-tx/blob/main/docs/DUAL_TRACK_IPC.md"),
+                        ("Data and replay design", "https://github.com/AlephTX/aleph-tx/blob/main/docs/QUANT_DATA_LAKEHOUSE.md"),
                     ),
                 },
                 "status": "MIT licensed",
                 "capabilities": (
-                    ("Record", "Capture depth, public trades and funding, with independent reference prices and sealed archive segments."),
-                    ("Replay", "Compile events in arrival order, model the fills on each leg and attribute fees, funding and post-fill markouts."),
-                    ("Execute with supervision", "Track orders and journal recovery. Maker, cancel and taker lanes use separate signing credentials and nonce tracking."),
+                    ("Record", "Capture depth, public trades and funding from Lighter, Hyperliquid, Arcus, Extended and other perpetuals venues on Tokyo hosts. Each sealed archive is read back and verified before the local copy is removed."),
+                    ("Replay", "Admit events at the time they became available, advance passive queues with public trade prints and attribute fees, funding and post-fill markouts."),
+                    ("Execute with supervision", "Orders pass a risk check and are journaled before dispatch. Exposure stays reserved until the venue confirms a terminal state."),
                 ),
-                "scope": "The supervised mode supports Lighter market making and a separately gated Hyperliquid hedge. Paper trading keeps strategy P&L, hedge results and venue incentives in separate ledgers.",
-                "recent": "The market-making replay now captures common price shocks across venues, recovery and attribution for risk-reducing bids.",
+                "scope": "Supervised live mode covers Lighter market making with Hyperliquid hedges. Strategies are judged on continuous 10-hour windows, with parameters frozen before the sealed evaluation.",
+                "recent": "Execution now runs WebSocket-first on Lighter and Hyperliquid, with a REST fallback, request-rate breakers and reconciliation for orders whose outcome is uncertain.",
             },
             "oasis": {
                 "topic": "On-chain evidence and risk",
-                "summary": "Block-pinned research, deterministic replay and execution with independently enforced limits.",
+                "summary": "On-chain research and execution with block-pinned evidence, deterministic replay and risk limits enforced outside the strategy.",
                 "architecture": {
                     "title": "Make replay safe to retry",
                     "summary": "A worker can die after claiming a job. A chain reorganization can invalidate its inputs. The replay scheduler needs recovery from both while keeping stale results out of the evidence record.",
@@ -158,18 +167,18 @@ COPY = {
                     "steps": ("Block-pinned inputs", "SQLite replay queue", "Evidence report"),
                     "flow": "Replay data path",
                     "links": (
-                        ("Queue and recovery design", "https://github.com/vimday/oasis-agent/raw/refs/heads/main/docs/verification/CYCLE_OUTBOX_20261114.md"),
-                        ("Feature pipeline", "https://github.com/vimday/oasis-agent/raw/refs/heads/main/docs/architecture/LP_MARKET_FEATURE_PIPELINE.md"),
+                        ("Queue and recovery design", "https://github.com/vimday/oasis-agent/blob/main/docs/verification/CYCLE_OUTBOX_20261114.md"),
+                        ("Feature pipeline", "https://github.com/vimday/oasis-agent/blob/main/docs/architecture/LP_MARKET_FEATURE_PIPELINE.md"),
                     ),
                 },
                 "status": "Public repository",
                 "capabilities": (
-                    ("Reconstruct evidence", "Retain the provider response and replay from pinned state, including the exact pre-transaction state when available."),
-                    ("Run in shadow", "Review Uniswap v4 liquidity provision, Base spot paper positions and multihop swap research on retained inputs."),
-                    ("Gate execution", "Live canaries require explicit authorization and run within configured bounds. Journals preserve receipts, recovery and STOP state."),
+                    ("Reconstruct evidence", "Retain each provider response and replay from pinned chain state, including the exact pre-transaction state when it is available."),
+                    ("Measure before trading", "On Base, BSC, Ethereum and Robinhood Chain, measure route depth and gas in read-only shadow runs, and inclusion latency from a Tokyo host."),
+                    ("Gate execution", "Live canaries need explicit authorization and run within configured bounds. Journals keep receipts, recovery records and the STOP state."),
                 ),
-                "scope": "The quickstart runs an offline benchmark. The project also documents a bounded Base LP canary and a Base spot shadow ledger. Each new live run requires fresh evidence and approval.",
-                "recent": "Recent research work replays historical multihop swaps from the exact pre-transaction state. The capability index links the evidence and the conditions of each result.",
+                "scope": "The quickstart runs an offline benchmark. Live runs, such as the bounded Base liquidity canary, need fresh evidence and operator approval. The capability index links each result to the evidence and conditions behind it.",
+                "recent": "Recent work measured transaction inclusion latency on four chains from Tokyo and added Aerodrome concentrated-liquidity pools to Base route discovery.",
             },
         },
         "about": {
@@ -178,7 +187,7 @@ COPY = {
             "company_title": "What we do",
             "company": (
                 "We build software that captures order books, trades and chain state from decentralized markets, archives that data with verifiable hashes and replays it in the order it arrived. Traders use the replays to research liquidity and test execution before they risk capital.",
-                "Our products are open source. Traders deploy them on their own infrastructure, with their own keys and funds. We run the same software in supervised live trading on our own accounts. Once the strategies hold up in live trading, we plan a hosted version for individual traders.",
+                "Our source code is public on GitHub. Traders deploy our products on their own infrastructure, with their own keys and funds. We run the same software in supervised live trading on our own accounts. Once the strategies hold up in live trading, we plan a hosted version for individual traders.",
             ),
             "facts": (
                 ("Company", "AlphaWink"),
@@ -272,15 +281,17 @@ COPY = {
         },
         "products": {
             "title": "自主部署的<span>交易系统</span>",
-            "intro": "AlephTX 采集、回放永续合约行情，并在监督下执行交易。Oasis Agent 用原始证据复盘链上决策，在执行前校验风险。两者均已开源，部署在你自己的基础设施上。",
+            "intro": "AlephTX 采集、回放永续合约行情，并在监督下执行交易。Oasis Agent 用原始证据复盘链上决策，在执行前校验风险。两者的源代码均在 GitHub 公开，部署在你自己的基础设施上。",
             "source": "GitHub 源码",
             "start": "快速开始",
             "changes": "近期更新",
             "commit": "查看提交",
+            "facts_label": "代码仓库",
+            "facts": ("提交", "始于", "语言", "许可"),
             "docs": "技术文档",
             "roadmap": "路线图",
             "directions": (
-                ("现在 · 开源", "两款产品均在 GitHub 公开。交易者部署在自己的服务器上，密钥和资金由自己掌管。"),
+                ("现在 · 自主部署", "AlephTX 采用 MIT 许可，Oasis Agent 的源代码在 GitHub 公开。交易者部署在自己的服务器上，密钥和资金由自己掌管。"),
                 ("下一步 · 托管版本", "我们先用自有账户在监督下实盘运行这些软件。策略经过实盘检验后，再推出面向个人交易者的托管版本。"),
                 ("基础设施", "行情采集与执行将迁到东京的云区域，靠近交易平台的服务器。事件归档存入对象存储，回放在并行计算节点上运行。"),
             ),
@@ -289,30 +300,30 @@ COPY = {
             "access": "联系团队",
             "aleph": {
                 "topic": "永续合约",
-                "summary": "跨平台订单簿、因果回放与受监督执行，核心由 Rust 和 Go 实现。",
+                "summary": "面向永续合约平台的行情采集、因果回放与受监督执行，核心由 Rust 和 Go 实现。",
                 "architecture": {
                     "title": "只回放策略当时能看到的数据",
-                    "summary": "分析查询需要易用的数据视图，模拟则要还原数据对策略可见的时点和顺序，还得保留采集缺口。AlephTX 为两种场景保留各自的数据表示。",
-                    "detail": "实时链路中，Go 行情进程通过版本化共享内存向 Rust 策略引擎供数。独立采集链路用 SHA-256 校验原始归档，分别生成供查询的 Parquet 分区，以及按到达顺序生成的模拟回放文件。",
+                    "summary": "分析查询需要易用的数据视图，模拟则要还原每条输入对策略可见的时点和顺序，采集缺口也要保留。AlephTX 为两种用途各保留一份数据表示。",
+                    "detail": "实时链路中，Go 行情进程通过版本化共享内存向 Rust 引擎供数。独立的采集链路记录每个事件的到达时间，用 SHA-256 清单封存原始文件，再分别生成供查询的 Parquet 分区和按到达顺序排列的回放文件。",
                     "steps": ("Go WebSocket 行情进程", "版本化共享内存", "Rust 策略引擎"),
                     "flow": "实时数据链路",
                     "links": (
-                        ("进程间通信协议", "https://github.com/AlephTX/aleph-tx/raw/refs/heads/main/docs/DUAL_TRACK_IPC.md"),
-                        ("数据与回放设计", "https://github.com/AlephTX/aleph-tx/raw/refs/heads/main/docs/QUANT_DATA_LAKEHOUSE.md"),
+                        ("进程间通信协议", "https://github.com/AlephTX/aleph-tx/blob/main/docs/DUAL_TRACK_IPC.md"),
+                        ("数据与回放设计", "https://github.com/AlephTX/aleph-tx/blob/main/docs/QUANT_DATA_LAKEHOUSE.md"),
                     ),
                 },
                 "status": "MIT 许可",
                 "capabilities": (
-                    ("采集", "连续采集盘口深度、公开成交与资金费率，保留独立参考价，为归档分段做校验。"),
-                    ("回放", "按数据实际到达顺序重放，建模两腿成交，再核算手续费、资金费与成交后的价格偏移。"),
-                    ("受监督执行", "追踪订单与恢复日志。挂单、撤单和吃单使用分离的签名密钥与 nonce 跟踪。"),
+                    ("采集", "在东京主机上采集 Lighter、Hyperliquid、Arcus、Extended 等永续平台的盘口深度、公开成交与资金费率。每份封存归档都先回读校验，再删除本地副本。"),
+                    ("回放", "按事件实际可用的时间放行，用公开成交推进被动挂单队列，再核算手续费、资金费与成交后的价格偏移。"),
+                    ("受监督执行", "订单在发出前先通过风控检查并写入日志。直到交易平台确认终态，相应敞口才会释放。"),
                 ),
-                "scope": "受监督模式支持 Lighter 做市，Hyperliquid 对冲单独授权。纸面交易将策略盈亏、对冲结果与平台激励分别记账。",
-                "recent": "做市回放新增跨市场共同价格冲击的触发与恢复判断，并为降低敞口的买单补上成交归因。",
+                "scope": "受监督实盘模式覆盖 Lighter 做市与 Hyperliquid 对冲。策略按连续 10 小时窗口评估，封存评估前先冻结参数。",
+                "recent": "Lighter 与 Hyperliquid 的执行改为优先走 WebSocket，保留 REST 兜底，并加入请求频率熔断，以及对结果不确定订单的对账。",
             },
             "oasis": {
                 "topic": "链上证据与风控",
-                "summary": "固定区块状态的研究、可复现回放，以及由独立风控限制的执行。",
+                "summary": "链上研究与执行：固定区块的证据、可复现的回放，以及在策略之外独立执行的风控限制。",
                 "architecture": {
                     "title": "让回放在失败后安全重试",
                     "summary": "工作进程可能在领取任务后退出，链重组也可能让输入失效。回放调度既要能恢复任务，也要防止过期结果被写入证据记录。",
@@ -320,18 +331,18 @@ COPY = {
                     "steps": ("固定区块的输入", "SQLite 回放队列", "证据报告"),
                     "flow": "回放数据链路",
                     "links": (
-                        ("队列与恢复设计", "https://github.com/vimday/oasis-agent/raw/refs/heads/main/docs/verification/CYCLE_OUTBOX_20261114.md"),
-                        ("特征数据管线", "https://github.com/vimday/oasis-agent/raw/refs/heads/main/docs/architecture/LP_MARKET_FEATURE_PIPELINE.md"),
+                        ("队列与恢复设计", "https://github.com/vimday/oasis-agent/blob/main/docs/verification/CYCLE_OUTBOX_20261114.md"),
+                        ("特征数据管线", "https://github.com/vimday/oasis-agent/blob/main/docs/architecture/LP_MARKET_FEATURE_PIPELINE.md"),
                     ),
                 },
                 "status": "公开仓库",
                 "capabilities": (
-                    ("还原证据", "保留数据源的原始响应，按固定状态回放。有条件时精确恢复交易前状态。"),
-                    ("影子验证", "用留存输入研究 Uniswap v4 流动性、Base 现货纸面仓位与多跳兑换。"),
-                    ("审核后执行", "实盘小范围验证要求明确授权，按配置限制执行。日志保留回执、恢复记录和停止状态。"),
+                    ("还原证据", "保留每个数据源的原始响应，按固定的链上状态回放。有条件时精确恢复交易前状态。"),
+                    ("先测量再交易", "在 Base、BSC、Ethereum 和 Robinhood Chain 上，以只读影子运行测量路由深度与 gas，并从东京主机实测进块时延。"),
+                    ("审核后执行", "小范围实盘验证需要明确授权，并在配置的限制内运行。日志保留回执、恢复记录和停止状态。"),
                 ),
-                "scope": "快速开始可以离线运行基准案例。仓库也公开了 Base LP 的小范围实盘验证和 Base 现货影子账本。新一轮实盘仍需当期证据与授权。",
-                "recent": "近期新增了从精确交易前状态回放历史多跳兑换。能力索引列出各项结论对应的证据和适用条件。",
+                "scope": "快速开始可以离线运行基准案例。实盘运行（例如有边界的 Base 流动性验证）需要当期证据与操作者批准。能力索引列出每项结论对应的证据和条件。",
+                "recent": "近期从东京实测了四条链的交易进块时延，并把 Aerodrome 集中流动性池加入 Base 的路由发现。",
             },
         },
         "about": {
@@ -340,7 +351,7 @@ COPY = {
             "company_title": "我们做什么",
             "company": (
                 "我们开发的软件从去中心化市场采集订单簿、成交和链上状态，用可校验的哈希归档，再按数据实际到达的顺序回放。交易者用这些回放研究流动性，在投入资金前检验执行方案。",
-                "我们的产品已开源。交易者部署在自己的基础设施上，使用自己的密钥和资金。我们也用自有账户在监督下实盘运行同一套软件。策略经过实盘检验后，我们计划推出面向个人交易者的托管版本。",
+                "我们的源代码在 GitHub 公开。交易者把产品部署在自己的基础设施上，使用自己的密钥和资金。我们也用自有账户在监督下实盘运行同一套软件。策略经过实盘检验后，我们计划推出面向个人交易者的托管版本。",
             ),
             "facts": (
                 ("公司", "AlphaWink"),
@@ -632,12 +643,20 @@ def products(copy):
             f"<div><dt>{escape(title)}</dt><dd>{escape(detail)}</dd></div>"
             for title, detail in fields["capabilities"]
         )
+        repo_facts = REPO_FACTS[key]
+        fact_values = (repo_facts["commits"], repo_facts["since"], repo_facts["languages"], repo_facts["license"])
+        facts = "".join(
+            f"<div><dt>{label}</dt><dd>{escape(value)}</dd></div>"
+            for label, value in zip(copy["facts"], fact_values)
+            if value
+        )
         cards.append(f"""
       <article class="product" id="{slug}" aria-labelledby="{slug}-title">
         <header class="product-heading">
           <p class="kicker">{fields["topic"]} <span aria-hidden="true">·</span> {fields["status"]}</p>
           <h2 id="{slug}-title">{name}</h2>
           <p>{escape(fields["summary"])}</p>
+          <dl class="repo-facts" aria-label="{copy["facts_label"]} · {name} · {REPO_FACTS_AS_OF}">{facts}</dl>
           <div class="product-actions">
             <a class="product-source" href="{repo}" aria-label="{copy["source"]} · {name}">{copy["source"]} <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="{quickstart}">{copy["start"]}</a>
@@ -975,6 +994,20 @@ def write_not_found():
                page_intro(copy["title"], copy["intro"], extra=extra), indexed=False, not_found=True)
 
 
+def write_security_txt():
+    """RFC 9116 contact file; Expires must be renewed within a year."""
+    well_known = ROOT / ".well-known"
+    well_known.mkdir(exist_ok=True)
+    (well_known / "security.txt").write_text(
+        f"Contact: mailto:{CONTACT}\n"
+        f"Expires: {SECURITY_TXT_EXPIRES}\n"
+        "Preferred-Languages: en, zh\n"
+        f"Canonical: {SITE_URL}/.well-known/security.txt\n"
+        f"Policy: {SITE_URL}/terms/\n",
+        encoding="utf-8",
+    )
+
+
 def write_crawler_files():
     """robots.txt allows every crawler; sitemap.xml lists each indexed page with its translation."""
     (ROOT / "robots.txt").write_text(
@@ -1030,3 +1063,4 @@ if __name__ == "__main__":
                 write_page(locale, f'research/{previous["from"]}/', fields["title"], label, body, redirect=target)
     write_not_found()
     write_crawler_files()
+    write_security_txt()

@@ -432,6 +432,10 @@ h2:lang(zh-Hans) { letter-spacing: 0; }
   letter-spacing: -.045em;
 }
 .product-heading > p:not(.kicker) { max-width: 30rem; color: var(--muted); }
+.repo-facts { display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; margin: 1.05rem 0 0; }
+.repo-facts > div { display: flex; align-items: baseline; gap: .45rem; }
+.repo-facts dt { color: var(--muted); font-size: .76rem; font-weight: 550; }
+.repo-facts dd { margin: 0; color: var(--ink); font: .8rem/1.5 var(--mono); }
 .product-actions, .product-docs { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.1rem; }
 .product-actions { margin-top: 1.2rem; }
 .product-actions a { min-height: 2.75rem; align-items: center; }
