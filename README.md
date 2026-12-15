@@ -28,3 +28,18 @@ The committed charts can be regenerated with Matplotlib and
 
 Reports and notes are readable without JavaScript. JavaScript enables the note
 filters. GitHub Pages serves the static files from `master`.
+
+## Homepage film
+
+The two homepages share the Victoria Harbour loop and stills in `assets/film/`.
+The loop has no audio. The full 30-second film loads when a visitor presses
+play. Alpha Movie produced the English and Chinese cuts in landscape and
+portrait with the same score and timing. Production sources, audio stems and
+offline review pages stay outside the website repository.
+
+Keep the dimensions of the two posters in sync with the loop encodes. When
+replacing the film, update the two transcripts, the runtime and the VideoObject
+in `scripts/build.py`. Rebuild, then check both languages at phone and desktop
+widths. With reduced motion or data saving enabled, the still should stay in
+place until the visitor chooses to play. With JavaScript disabled, the film
+link opens the landscape MP4 directly.

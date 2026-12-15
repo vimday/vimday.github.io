@@ -18,3 +18,23 @@ function scheduleBrand() {
 renderBrand();
 window.addEventListener("scroll", scheduleBrand, { passive: true });
 window.addEventListener("pageshow", scheduleBrand);
+
+const menu = document.querySelector(".menu-toggle");
+const header = menu.closest("header");
+const expanded = () => menu.getAttribute("aria-expanded") === "true";
+const closeMenu = () => menu.setAttribute("aria-expanded", "false");
+
+menu.hidden = false;
+menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(!expanded())));
+header.addEventListener("keydown", event => {
+  if (expanded() && event.key === "Escape") {
+    closeMenu();
+    menu.focus();
+  }
+});
+document.addEventListener("click", event => {
+  if (!menu.contains(event.target)) closeMenu();
+});
+document.addEventListener("focusin", event => {
+  if (!header.contains(event.target)) closeMenu();
+});
