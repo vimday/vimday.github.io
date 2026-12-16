@@ -58,6 +58,8 @@ ASSETS = {
         "assets/brand.js",
         "assets/film.js",
         "feed.js",
+        *(f"assets/film/alphawink-{lang}{suffix}.mp4"
+          for lang in ("en", "zh") for suffix in ("", "-portrait")),
         "favicon.ico",
         "favicon-32x32.png",
         "favicon-96x96.png",
@@ -71,7 +73,7 @@ COPY = {
         "skip": "Skip to content",
         "nav_label": "Site navigation",
         "footer": {
-            "summary": "Programmatic trading software for on-chain markets.",
+            "summary": "Trading and filmmaking software, built in Hong Kong.",
             "contact": "Contact",
             "address_label": "Hong Kong address",
             "address": "Hong Kong Industrial Building, 444-452 Des Voeux Road West, Sai Wan, Hong Kong",
@@ -99,27 +101,30 @@ COPY = {
             "moved": "This report is now part of the full investigation.",
         },
         "alpha": {
-            "title_tag": "AlphaWink · Trading software for on-chain markets",
-            "title": "AlphaWink builds software for on-chain markets.",
-            "lead": "Our tools record market updates as they arrive so traders can replay what they saw just before placing an order.",
-            "intro": "AlphaWink is a Hong Kong software company building tools for on-chain markets. Meet our projects in a short film made with Alpha Movie.",
+            "title_tag": "AlphaWink · Software for trading and film",
+            "title": "AlphaWink builds tools for traders and filmmakers.",
+            "lead": "Replay a market, check a trade on-chain, or edit a film.",
+            "intro": "Explore AlephTX for market replay, Oasis Agent for on-chain research and risk checks, and Alpha Movie for short film production.",
             "film": {
                 "name": "Inside AlphaWink",
                 "watch": "Play Inside AlphaWink, 30 seconds",
-                "image": "A red-sailed junk crosses Victoria Harbour in Hong Kong.",
-                "play": "Play harbour animation",
-                "pause": "Pause harbour animation",
+                "image": "Layers of blue paper rise and fall like a market chart. A red sheet marks one moment.",
+                "play": "Play cover animation",
+                "pause": "Pause cover animation",
                 "close": "Close film",
+                "controls": ("Play", "Pause", "Mute", "Unmute", "Enter fullscreen", "Exit fullscreen", "Seek"),
+                "retry": "Open the film directly",
                 "credit": "Made with Alpha Movie",
                 "transcript": "Film transcript",
-                "description": "From Victoria Harbour to a market replay, a look at the three tools we build in Hong Kong.",
+                "description": "A 30-second look at market replay, on-chain risk checks and a frame-by-frame edit across three AlphaWink products.",
                 "text": (
-                    "Piano and strings. A red sail crosses Hong Kong’s harbour. We build software for on-chain markets. Just before a trade, what could you see?",
-                    "A cursor moves along a chart. AlephTX. Replay market updates in the order they arrived. A stack of blocks opens. Oasis Agent. Trace a decision back to its block. Check risk before placing an order.",
-                    "Frames of the harbour pass through a filmstrip. Alpha Movie. We built a tool to plan and review short films. We used it to make this one. The boat sails on. AlphaWink · alphawink.com.",
+                    "A boat crosses the harbour. Its wake becomes a wave of paper. AlephTX replays the market in the order updates arrived. In this example, an order came in 68 milliseconds before the next quote.",
+                    "A red glass block comes into focus. Oasis Agent checks a decision against a specific block. At block 21,304,626, the example order would raise exposure from 92 to 104, above the limit of 100. The order is held.",
+                    "A strip of film unrolls. Alpha Movie brings the storyboard and the cut together for frame-by-frame review. The shots in this film appear on its timeline. Music fades as the AlphaWink name appears.",
                 ),
             },
-            "browse": "Explore products",
+            "explore": "Explore",
+            "browse": "All products",
             "contact": "Contact us",
             "featured": "Selected research",
             "method": "From market data to execution",
@@ -136,7 +141,7 @@ COPY = {
             "risk": "What to watch",
         },
         "products": {
-            "title": "Tools we build <span>and use</span>",
+            "title": "Our products",
             "intro": "We use AlephTX and Oasis Agent to research and trade on-chain markets. We made our homepage film with Alpha Movie. All three projects are on GitHub.",
             "source": "View on GitHub",
             "start": "Quickstart",
@@ -210,7 +215,7 @@ COPY = {
                 "architecture": {
                     "title": "One storyboard for the whole film",
                     "summary": "Two shots can share one take. A single shot can combine generated footage, recorded dialogue and a locally drawn screen. Alpha Movie keeps the edit and the list of material to produce in one JSON file.",
-                    "detail": "For Inside AlphaWink we timed six shots on a 720-frame timeline. The two language versions share the same animation and score. We can change the words on screen without making a new take.",
+                    "detail": "For Inside AlphaWink we edited nine shots on a 720-frame timeline. The two language versions share the same animation and score. We can change the words on screen without making a new take.",
                     "steps": ("Storyboard", "Production plan", "Frame review"),
                     "flow": "From script to cut",
                     "links": (
@@ -230,7 +235,7 @@ COPY = {
         },
         "about": {
             "title": "About AlphaWink",
-            "intro": "AlphaWink is a software company that builds programmatic trading software and on-chain market data infrastructure. We are based in Hong Kong and self-funded.",
+            "intro": "We are a self-funded software company in Hong Kong. We build tools for on-chain trading, market research and short film production.",
             "company_title": "What we do",
             "company": (
                 "We build software that captures order books, trades and chain state from decentralized markets, archives that data with verifiable hashes and replays it in the order it arrived. Traders use the replays to research liquidity and test execution before they risk capital.",
@@ -281,7 +286,7 @@ COPY = {
         "skip": "跳到正文",
         "nav_label": "网站导航",
         "footer": {
-            "summary": "面向链上市场的程序化交易软件。",
+            "summary": "在香港开发交易与短片制作工具。",
             "contact": "联系邮箱",
             "address_label": "香港地址",
             "address": "香港西环德辅道西444-452号香港工业大厦",
@@ -307,27 +312,30 @@ COPY = {
             "moved": "这篇报告已并入完整研究。",
         },
         "alpha": {
-            "title_tag": "AlphaWink · 面向链上市场的交易软件",
-            "title": "AlphaWink 开发链上交易软件。",
-            "lead": "我们的开源工具按行情到达的顺序还原市场，帮交易者复盘下单那一刻的判断。",
-            "intro": "AlphaWink 在香港开发链上行情、研究与交易软件。通过我们用 Alpha Movie 制作的短片，了解三个开源项目。",
+            "title_tag": "AlphaWink · 交易与短片制作工具",
+            "title": "AlphaWink 为交易者和创作者开发软件。",
+            "lead": "<span>回放行情，</span><span>核对链上风险，</span><span>逐帧审看一部短片。</span>",
+            "intro": "用 AlephTX 回放行情，借助 Oasis Agent 追溯链上证据、检查交易风险，用 Alpha Movie 制作短片。",
             "film": {
                 "name": "走进 AlphaWink",
                 "watch": "播放《走进 AlphaWink》，时长 30 秒",
-                "image": "香港维多利亚港，一艘红帆船驶过天际线。",
-                "play": "播放海港动画",
-                "pause": "暂停海港动画",
+                "image": "蓝色纸张起伏如行情曲线，一页朱红标出其中一刻。",
+                "play": "播放封面动画",
+                "pause": "暂停封面动画",
                 "close": "关闭影片",
+                "controls": ("播放", "暂停", "静音", "取消静音", "进入全屏", "退出全屏", "播放进度"),
+                "retry": "直接打开影片",
                 "credit": "由 Alpha Movie 制作",
                 "transcript": "影片文字版",
-                "description": "从维多利亚港到行情回放，走近我们在香港开发的三款工具。",
+                "description": "30 秒认识三款产品，从回放行情、核对链上风险，到逐帧审看这支短片。",
                 "text": (
-                    "钢琴与弦乐响起，红帆船驶过维多利亚港。我们在香港，为链上市场开发交易软件。下单前那一刻，你能看到什么？",
-                    "游标沿着曲线移动。AlephTX，按每条行情到达的先后，回放当时的市场。区块逐层展开。Oasis Agent，追溯决策依据的链上记录，在下单前核查风险。",
-                    "胶片滚过，海港再次出现。Alpha Movie，我们还开发了短片分镜和审片工具，这支片子就用它制作。红帆船继续前行。AlphaWink · alphawink.com。",
+                    "帆船驶过海面，水波化成层叠的纸页。AlephTX 按行情抵达的顺序回放市场。示例中，订单先到，68 毫秒后才收到下一笔报价。",
+                    "一枚红色玻璃方块落入画面。Oasis Agent 回到指定区块核对风险。示例中，在区块 21,304,626 下单会让敞口从 92 升到 104，超过 100 的限额。系统拦下了这笔订单。",
+                    "胶片展开。Alpha Movie 把分镜和成片放在同一条时间轴上，方便逐帧审看。短片里的镜头再次出现。画面落在 AlphaWink 字标上，音乐淡出。",
                 ),
             },
-            "browse": "查看产品",
+            "explore": "了解",
+            "browse": "全部产品",
             "contact": "联系我们",
             "featured": "研究选读",
             "method": "从行情数据到执行",
@@ -344,7 +352,7 @@ COPY = {
             "risk": "需要留意",
         },
         "products": {
-            "title": "我们开发的工具，<span>我们也在用</span>",
+            "title": "我们的产品",
             "intro": "我们用 AlephTX 和 Oasis Agent 研究链上市场、执行交易，也用 Alpha Movie 制作了首页短片。三个项目的源代码都在 GitHub 公开。",
             "source": "GitHub 源码",
             "start": "快速开始",
@@ -418,7 +426,7 @@ COPY = {
                 "architecture": {
                     "title": "一份分镜，贯穿整部短片",
                     "summary": "两个镜头可以共用一条素材，一个镜头也可以由生成画面、单独录制的对白和本地绘制的屏幕组成。Alpha Movie 用一份 JSON 分镜记录剪辑顺序和每个镜头需要的素材。",
-                    "detail": "首页的《走进 AlphaWink》有 6 个镜头、720 帧。中英文版共用动画和配乐。修改屏幕上的一句话，只需重新排字，无须重新取材。",
+                    "detail": "首页的《走进 AlphaWink》有 9 个镜头、720 帧。中英文版共用动画和配乐。修改屏幕上的一句话，只需重新排字，无须重新取材。",
                     "steps": ("剧本分镜", "取材计划", "逐帧审片"),
                     "flow": "短片制作流程",
                     "links": (
@@ -438,7 +446,7 @@ COPY = {
         },
         "about": {
             "title": "关于 AlphaWink",
-            "intro": "AlphaWink 是一家开发程序化交易软件与链上行情数据基础设施的软件公司，总部位于香港，目前由创始团队自筹资金运营。",
+            "intro": "AlphaWink 是一家由创始团队自筹资金运营的香港软件公司。我们为链上交易、市场研究和短片制作开发工具。",
             "company_title": "我们做什么",
             "company": (
                 "我们开发的软件从去中心化市场采集订单簿、成交和链上状态，用可校验的哈希归档，再按数据实际到达的顺序回放。交易者用这些回放研究流动性，在投入资金前检验执行方案。",
@@ -545,35 +553,64 @@ def report_meta(report, locale):
     return f'<div class="report-meta"><span>{topic}</span><time datetime="{day}">{day}</time></div>'
 
 
+def icon(name, size=20):
+    """One stroke weight for the site and player controls."""
+    shapes = {
+        "play": '<path d="M6 4.8a1 1 0 0 1 1.5-.86l12 7.2a1 1 0 0 1 0 1.72l-12 7.2a1 1 0 0 1-1.5-.86Z" fill="currentColor" stroke="none"/>',
+        "pause": '<path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" stroke="none"/>',
+        "film": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 4v16M18 4v16M2 9h4m-4 6h4m12 0h4m-4-6h4M6 12h12"/>',
+        "close": '<path d="M5 5l14 14M19 5 5 19"/>',
+        "sound": '<path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/>',
+        "mute": '<path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/>',
+        "full": '<path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/>',
+        "exit": '<path d="M10 4v6H4m10-6v6h6M4 14h6v6m4 0v-6h6"/>',
+        "arrow": '<path d="M3 12h17m-7-7 7 7-7 7"/>',
+        "up": '<path d="M12 20V4m-7 7 7-7 7 7"/>',
+        "aleph": '<path d="M2 8c7 0 8-8 14-4l6 4M2 12c7 0 8-8 14-4l6 4M2 16c7 0 8-8 14-4l6 4M2 20c7 0 8-8 14-4l6 4"/>',
+        "oasis": '<path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+        "movie": '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 5v14M17 5v14M2 10h5M2 14h5m10-4h5m-5 4h5"/>',
+    }
+    return (f'<svg class="i-{name}" width="{size}" height="{size}" viewBox="0 0 24 24" '
+            'fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" '
+            f'stroke-linejoin="round" aria-hidden="true">{shapes[name]}</svg>')
+
+
 def film_figure(locale, root, here):
     film = COPY[locale]["alpha"]["film"]
     media = f"{root}assets/film"
+    wide = root + ASSETS[f"assets/film/alphawink-{locale}.mp4"]
+    portrait = root + ASSETS[f"assets/film/alphawink-{locale}-portrait.mp4"]
     transcript = "".join(f"<p>{escape(line)}</p>" for line in film["text"])
+    cues = "".join(
+        f'<button type="button" data-time="{start}">{name}</button>'
+        for start, (_, _, name, *_) in zip((2, 10, 18), PROJECTS, strict=True)
+    )
+    end_links = "".join(
+        f'<a href="{here}products/#{slug}">{name} {icon("arrow", 15)}</a>'
+        for _, slug, name, *_ in PROJECTS
+    )
+    play, pause, mute, sound, full, leave, seek = film["controls"]
     return f"""
       <figure class="film" id="film">
-        <div class="harbour">
+        <div class="stage">
           <picture>
-            <source media="(max-width: 40rem)" srcset="{media}/harbour-small.webp">
-            <img src="{media}/harbour.webp" alt="{film["image"]}" width="1600" height="768" fetchpriority="high">
+            <source media="(max-width: 40rem)" srcset="{media}/paper-narrow.webp">
+            <img src="{media}/paper-wide.webp" alt="{film["image"]}" width="1920" height="1080" fetchpriority="high">
           </picture>
-          <video class="harbour-loop" hidden aria-hidden="true" muted loop playsinline preload="none"
-                 data-wide="{media}/harbour.mp4" data-small="{media}/harbour-small.mp4"></video>
-          <a class="watch-film" href="{media}/alphawink-{locale}.mp4"
-             data-portrait="{media}/alphawink-{locale}-portrait.mp4" aria-label="{film["watch"]}">
-            <span class="film-invite">
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5v13l11-6.5Z"/></svg>
-              {film["name"]} <span>0:30</span>
-            </span>
+          <video class="ambient" muted loop playsinline preload="none" aria-hidden="true"
+                 data-wide="{media}/paper-wide.mp4" data-small="{media}/paper-narrow.mp4"></video>
+          <a class="watch-film" href="{wide}"
+             data-portrait="{portrait}" aria-label="{film["watch"]}">
+            <span class="play-mark">{icon("play", 26)}</span>
+            <span class="film-name">{film["name"]}</span>
+            <span class="duration">0:30</span>
           </a>
-          <button class="loop-toggle" type="button" hidden data-play="{film["play"]}" data-pause="{film["pause"]}">
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
-              <path class="play" d="M4 2v14l12-7Z"/>
-              <path class="pause" d="M3.5 2h4v14h-4zm7 0h4v14h-4z"/>
-            </svg>
+          <button type="button" class="loop-toggle" hidden data-play="{film["play"]}" data-pause="{film["pause"]}">
+            {icon("play", 18)}{icon("pause", 18)}
           </button>
         </div>
         <figcaption>
-          <a href="{here}products/#alpha-movie">{film["credit"]} <span aria-hidden="true">↗</span></a>
+          <a href="{here}products/#alpha-movie">{icon("film", 17)} {film["credit"]}</a>
           <details>
             <summary>{film["transcript"]}</summary>
             {transcript}
@@ -581,96 +618,99 @@ def film_figure(locale, root, here):
         </figcaption>
       </figure>
       <dialog class="cinema" aria-label="{film["name"]}">
-        <div>
-          <span>{film["name"]}</span>
-          <button type="button" aria-label="{film["close"]}" autofocus>
-            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-              <path d="m4 4 14 14M18 4 4 18" fill="none" stroke="currentColor" stroke-width="1.8"/>
-            </svg>
-          </button>
+        <div class="player">
+          <video controls playsinline preload="none" aria-label="{film["name"]}"></video>
+          <div class="theatre-head">
+            <span>{film["name"]}</span>
+            <button type="button" class="dismiss" aria-label="{film["close"]}" autofocus>{icon("close", 25)}</button>
+          </div>
+          <button type="button" class="resume" aria-label="{play}">{icon("play", 32)}</button>
+          <div class="transport">
+            <div class="track">
+              <div class="scrub-preview" hidden><span></span></div>
+              <input type="range" aria-label="{seek}" min="0" max="30" step="0.1" value="0">
+            </div>
+            <div class="controls">
+              <button type="button" class="playback" aria-label="{play}" data-alt="{pause}">{icon("play")}{icon("pause")}</button>
+              <time>0:00</time><span class="total">/ 0:30</span>
+              <div class="chapters">{cues}</div>
+              <button type="button" class="volume" aria-label="{mute}" data-alt="{sound}">{icon("sound")}{icon("mute")}</button>
+              <button type="button" class="fullscreen" aria-label="{full}" data-alt="{leave}">{icon("full")}{icon("exit")}</button>
+            </div>
+          </div>
+          <nav class="next-products" aria-label="{COPY[locale]["nav"][2]}" hidden>{end_links}</nav>
+          <a class="film-error" href="{wide}" hidden>{film["retry"]} ↗</a>
         </div>
-        <video controls playsinline preload="none" aria-label="{film["name"]}"></video>
       </dialog>
       <script src="{root}{ASSETS["assets/film.js"]}" defer></script>"""
 
 
 def home_products(locale, root, here):
     copy = COPY[locale]
-    cards = "".join(f"""
-      <a href="{here}products/#{slug}">
-        <img src="{root}assets/film/{slug}.webp" alt="" width="800" height="450" loading="lazy">
-        <h2>{name} <span aria-hidden="true">↗</span></h2>
-        <p>{copy["products"][key]["short"]}</p>
-      </a>""" for key, slug, name, *_ in PROJECTS)
+    entries, pictures = [], []
+    for index, (key, slug, name, *_) in enumerate(PROJECTS):
+        link = f"{here}products/#{slug}"
+        image = f'<img src="{root}assets/film/{slug}.webp" width="1376" height="768" alt="" loading="lazy">'
+        entries.append(f"""
+          <details name="projects"{" open" if index == 0 else ""}>
+            <summary>{icon(key, 28)}<h3>{name}</h3></summary>
+            <div>
+              {image}
+              <p>{copy["products"][key]["short"]}</p>
+              <a class="text-link" href="{link}">{copy["alpha"]["explore"]} {name} {icon("arrow")}</a>
+            </div>
+          </details>""")
+        pictures.append(f'<a href="{link}" aria-label="{name}">{image}</a>')
     return f"""
-    <section class="home-products" aria-label="{copy["nav"][2]}">{cards}
+    <section class="home-products section" aria-labelledby="products-title">
+      <div class="section-header">
+        <h2 id="products-title">{copy["nav"][2]}</h2>
+        <a class="text-link" href="{here}products/">{copy["alpha"]["browse"]} {icon("arrow")}</a>
+      </div>
+      <div class="showcase">
+        <div class="project-list">{"".join(entries)}
+        </div>
+        <div class="exhibit">{"".join(pictures)}</div>
+      </div>
     </section>"""
 
 
 def home(locale, root, here, notes, reports):
-    locale_copy = COPY[locale]
-    copy = locale_copy["alpha"]
-    research = locale_copy["research"]
-    lead = next((report for report in reports if report.get("featured") is True), None)
-    feature = ""
-    if lead:
-        fields = lead[locale]
-        preview = ""
-        if timeline := lead.get("timeline"):
-            day = escape(timeline["date"])
-            rows = "\n".join(
-                f'            <li><time datetime="{day}T{escape(event["time"])}Z">{escape(event["time"])}</time> <span>{escape(event[locale])}</span></li>'
-                for event in timeline["events"]
-            )
-            preview = f"""
-        <figure class="feature-timeline">
-          <figcaption><strong>{escape(timeline["title"][locale])}</strong> <span><time datetime="{day}">{day}</time> UTC</span></figcaption>
-          <ol role="list">
-{rows}
-          </ol>
-        </figure>"""
-        feature = f"""
-    <section class="section home-feature" id="reports" aria-labelledby="reports-title">
-      <div class="section-header">
-        <h2 class="kicker" id="reports-title">{copy["featured"]}</h2>
-        <a class="text-link" href="{here}research/">{research["back"]} <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="feature-body">
-        <div class="home-feature-copy">
-          {report_meta(lead, locale)}
-          <h3>{escape(fields["title"])}</h3>
-          <p>{escape(fields["summary"])}</p>
-          <a class="text-link" href="{here}{report_path(lead)}">{research["read"]} <span aria-hidden="true">→</span></a>
-        </div>{preview}
-      </div>
-    </section>"""
-    steps = "\n".join(
-        f'          <li><h3>{title}</h3><p>{detail}</p><span class="flow-data">{data}</span></li>'
-        for title, detail, data in copy["steps"]
-    )
+    copy = COPY[locale]["alpha"]
+    research = COPY[locale]["research"]
+    lead = next((r for r in reports if r.get("featured")), None)
+    selection = [lead] if lead else []
+    selection.extend(r for r in reports if r is not lead)
+    stories = "".join(f"""
+        <a href="{here}{report_path(report)}">
+          <div class="cover"><img src="{root}assets/prints/{report["id"]}.webp" alt="" width="880" height="580" loading="lazy"></div>
+          {report_meta(report, locale)}
+          <h3>{escape(report[locale]["title"])}</h3>
+        </a>""" for report in selection[:3])
     note_ids = " ".join(note["id"] for note in notes)
     return f"""
     <section class="home-hero" aria-labelledby="title">
       <div class="home-intro">
         <h1 id="title">{copy["title"]}</h1> <p>{copy["lead"]}</p>
       </div>{film_figure(locale, root, here)}
-    </section>{home_products(locale, root, here)}{feature}
-    <section class="section system-flow" aria-labelledby="method-title">
+    </section>{home_products(locale, root, here)}
+    <section class="section home-feature" id="reports" aria-labelledby="reports-title">
       <div class="section-header">
-        <h2 id="method-title">{copy["method"]}</h2>
-        <a class="text-link" href="{here}products/">{copy["browse"]} <span aria-hidden="true">→</span></a>
+        <h2 id="reports-title">{copy["featured"]}</h2>
+        <a class="text-link" href="{here}research/">{research["back"]} {icon("arrow")}</a>
       </div>
-      <ol role="list">
-{steps}
-      </ol>
+      <div class="stories">{stories}
+      </div>
     </section>
     <script src="{root}{ASSETS["feed.js"]}" data-home-notes="{escape(note_ids, quote=True)}" defer></script>"""
 
 
 def research_archive(reports, notes, locale):
     copy = COPY[locale]["research"]
+    root = "../../" if locale == "zh" else "../"
     entries = "".join(f"""
       <article class="report-entry">
+        <img class="report-print" src="{root}assets/prints/{report["id"]}.webp" alt="" width="880" height="580" loading="lazy">
         {report_meta(report, locale)}
         <h2><a href="../{report_path(report)}">{escape(report[locale]["title"])}</a></h2>
         <p>{escape(report[locale]["summary"])}</p>
@@ -678,14 +718,15 @@ def research_archive(reports, notes, locale):
     notes_copy = COPY[locale]["alpha"]
     notes_link = f'<a class="text-link" href="#feed">{notes_copy["feed"]} <span aria-hidden="true">↓</span></a>' if notes else ""
     intro = page_intro(copy["archive"], copy["archive_intro"], extra=notes_link)
-    root = "../../" if locale == "zh" else "../"
     return intro + f'<div class="research-archive">{entries}</div>' + research_notes(locale, root, notes, notes_copy)
 
 
 def report_body(report, locale):
     copy = COPY[locale]["research"]
     fields = report[locale]
+    root = "../../../" if locale == "zh" else "../../"
     body = (REPORT_CONTENT / report["id"] / f"{locale}.html").read_text(encoding="utf-8")
+    body = body.replace('src="/assets/', f'src="{root}assets/')
     headings = re.findall(r'<h2 id="([a-z0-9-]+)">([^<]+)</h2>', body)
     anchors = dict(headings)
     if "redirect" in report and report["redirect"]["section"] not in anchors:
@@ -699,7 +740,6 @@ def report_body(report, locale):
         updated = f'<p class="report-updated">{copy["updated"]} <time datetime="{day}">{day}</time></p>'
     return f"""
     <article class="report" aria-labelledby="title">
-      <div class="reading-progress" aria-hidden="true"></div>
       <header class="report-intro">
         <a class="text-link report-back" href="../"><span aria-hidden="true">←</span> {copy["back"]}</a>
         {report_meta(report, locale)}
@@ -712,6 +752,7 @@ def report_body(report, locale):
           <ul>{contents}</ul>
         </nav>
         <div class="report-prose">
+          <img class="report-cover" src="{root}assets/prints/{report["id"]}.webp" width="880" height="580" alt="">
 {body}
           <div class="report-end"><a class="text-link" href="../"><span aria-hidden="true">←</span> {copy["back"]}</a></div>
         </div>
@@ -777,7 +818,13 @@ def page_intro(title, intro, eyebrow="", extra="", *, masthead=False):
     </section>"""
 
 
-def products(copy):
+def products(locale, root):
+    copy = COPY[locale]["products"]
+    process = COPY[locale]["alpha"]
+    sequence = "".join(
+        f'<li><h3>{title}</h3><p>{description}</p><span>{detail}</span></li>'
+        for title, description, detail in process["steps"]
+    )
     cards = []
     for key, slug, name, repo, start, recent, docs in PROJECTS:
         fields = copy[key]
@@ -802,8 +849,8 @@ def products(copy):
         cards.append(f"""
       <article class="product" id="{slug}" aria-labelledby="{slug}-title">
         <header class="product-heading">
-          <p class="kicker">{fields["topic"]} <span aria-hidden="true">·</span> {fields["status"]}</p>
           <h2 id="{slug}-title">{name}</h2>
+          <img class="product-plate" src="{root}assets/film/{slug}.webp" width="1376" height="768" loading="lazy" alt="">
           <p>{escape(fields["summary"])}</p>
           <dl class="repo-facts" aria-label="{copy["facts_label"]} · {name} · {REPO_FACTS_AS_OF}">{facts}</dl>
           <div class="product-actions">
@@ -841,10 +888,14 @@ def products(copy):
     directions = "\n".join(
         f"      <div><h3>{title}</h3><p>{detail}</p></div>" for title, detail in copy["directions"]
     )
-    return page_intro(copy["title"], copy["intro"], masthead=True) + f"""
+    return page_intro(copy["title"], copy["intro"]) + f"""
     <div class="product-jump">{names}</div>
-    <div class="product-list" id="research-walkthrough">{"".join(cards)}
+    <div class="product-list">{"".join(cards)}
     </div>
+    <section class="section" id="research-walkthrough" aria-labelledby="method-title">
+      <h2 id="method-title">{process["method"]}</h2>
+      <ol class="sequence">{sequence}</ol>
+    </section>
     <section class="section editorial-split" aria-labelledby="roadmap-title">
       <h2 id="roadmap-title">{copy["roadmap"]}</h2>
       <div class="roadmap-entries">
@@ -884,7 +935,9 @@ def about(locale, here, notes):
     facts = "".join(
         f"<div><dt>{label}</dt><dd>{fact_value(value)}</dd></div>" for label, value in copy["facts"]
     )
+    base = "../../" if locale == "zh" else "../"
     return page_intro(copy["title"], copy["intro"], extra=contact) + f"""
+    <img class="company-photo" src="{base}assets/film/harbour.webp" width="1376" height="768" alt="">
     <section class="section company-section" aria-labelledby="company-title">
       <div class="editorial-split">
         <h2 id="company-title">{copy["company_title"]}</h2>
@@ -935,7 +988,7 @@ def render(locale, page, notes, reports):
         market_notes = [note for note in notes if note["category"] != "data"]
         body = home(locale, root, here, market_notes, reports)
     elif page == 1:
-        body = products(section)
+        body = products(locale, root)
     else:
         engineering_notes = [note for note in notes if note["category"] == "data"]
         body = about(locale, here, engineering_notes)
@@ -1030,7 +1083,7 @@ def write_page(locale, path, name, description, body, *, redirect=None, title=No
         f'      <a href="{here}{nav_path}"{current.get(nav_path, "")}>{label}</a>'
         for nav_path, label in zip(NAV_ROUTES, copy["nav"], strict=True)
     ]
-    nav_links = "\n".join(nav[1:])
+    nav_links = "\n".join((nav[2], nav[1], nav[3]))
     footer = copy["footer"]
     legal_links = "\n".join(
         f'        <a href="{here}{page}/"{current.get(page + "/", "")}>{copy["legal"][page][0]}</a>'
@@ -1078,16 +1131,18 @@ def write_page(locale, path, name, description, body, *, redirect=None, title=No
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{meta_description}">
-  <meta name="theme-color" content="#faf9f5">{robots}
+  <meta name="theme-color" content="#f9f8f4">{robots}
   <title>{escape(page_title)}</title>
   <link rel="icon" href="{root}{ASSETS["favicon.ico"]}" sizes="16x16 32x32 48x48" type="image/x-icon">
   <link rel="icon" href="{root}{ASSETS["favicon-32x32.png"]}" sizes="32x32" type="image/png">
   <link rel="icon" href="{root}{ASSETS["favicon-96x96.png"]}" sizes="96x96" type="image/png">
   <link rel="apple-touch-icon" href="{root}{ASSETS["apple-touch-icon.png"]}" sizes="180x180">
+  <link rel="preload" href="{root}assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{root}assets/fonts/baskervville.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{root}{ASSETS["assets/site.css"]}">
 {head_links}{redirect_head}{social}
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">{copy["skip"]}</a>
   <header class="site-header">
     <div class="bar wrap">
@@ -1128,6 +1183,10 @@ def write_page(locale, path, name, description, body, *, redirect=None, title=No
         <address>{footer["address"]}</address>
       </div>
     </div>
+    <a class="signature" href="#top" aria-label="{"回到顶部" if locale == "zh" else "Back to top"}">
+      {WORDMARK}
+      <span>{icon("up", 28)}</span>
+    </a>
     <div class="footer-base">
       <p>{footer["copyright"]}</p>
       <nav class="footer-links" aria-label="{footer["links"]}">

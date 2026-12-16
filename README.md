@@ -31,15 +31,23 @@ filters. GitHub Pages serves the static files from `master`.
 
 ## Homepage film
 
-The two homepages share the Victoria Harbour loop and stills in `assets/film/`.
-The loop has no audio. The full 30-second film loads when a visitor presses
-play. Alpha Movie produced the English and Chinese cuts in landscape and
-portrait with the same score and timing. Production sources, audio stems and
-offline review pages stay outside the website repository.
+The homepages share a silent, 10-second loop of the paper sculpture. The
+wide and narrow posters match the first frame of the corresponding video.
+The full film loads on demand. Alpha Movie produced two languages and two
+aspect ratios on one 720-frame timeline, with original piano and strings.
+The two trading examples use illustrative data.
 
-Keep the dimensions of the two posters in sync with the loop encodes. When
-replacing the film, update the two transcripts, the runtime and the VideoObject
-in `scripts/build.py`. Rebuild, then check both languages at phone and desktop
-widths. With reduced motion or data saving enabled, the still should stay in
-place until the visitor chooses to play. With JavaScript disabled, the film
+Keep the four 30-second MP4 files and the posters in `assets/film/`. The
+`seek-en.webp` and `seek-zh.webp` strips contain one 160 × 90 landscape
+thumbnail per second, stacked vertically. If the edit changes, also update
+the chapter positions, transcripts, duration and VideoObject in
+`scripts/build.py`. Rebuild after replacing a cut so its cache key changes.
+Keep production sources, audio stems and offline review pages out of the site.
+
+Check playback, seeking and chapter links in both languages at phone and
+desktop sizes. With reduced motion or data saving enabled, the cover stays
+still until the visitor chooses to play it. Without JavaScript the film
 link opens the landscape MP4 directly.
+
+Each research report uses a matching 880 × 580 cover in
+`assets/prints/<id>.webp` on the homepage, in the archive and above the article.
