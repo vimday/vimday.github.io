@@ -118,9 +118,9 @@ COPY = {
                 "pause": "Pause film",
                 "transcript": "Film transcript",
                 "credit": "Made with Alpha Movie",
-                "description": "Three ways to examine a moment, from a change in market prices to a block check and a film edit.",
+                "description": "Inside AlphaWink’s tools for sub-millisecond strategy decisions, on-chain block checks and frame-by-frame film review.",
                 "text": (
-                    "Light moves across a cinema lens. AlephTX replays two simulated markets. A gap of 0.20 USDC opens at 300 milliseconds and closes at 800 milliseconds.",
+                    "Light moves across a cinema lens. AlephTX replays each market update. In two local benchmarks, strategy computation averaged under 1 ms per decision. This excludes network and exchange processing time.",
                     "Oasis Agent checks the block before signing. In the example the proposed block is 101, but the independent check finds 102. Signing stops.",
                     "A strip of film advances. Alpha Movie brings the shots from this film onto a timeline for frame-by-frame review. Light glints on the water, then the AlphaWink wordmark appears.",
                 ),
@@ -324,9 +324,9 @@ COPY = {
                 "pause": "暂停影片",
                 "transcript": "影片文字版",
                 "credit": "由 Alpha Movie 制作",
-                "description": "用一支英文短片认识 AlphaWink 的三款产品，回放市场价差，核验链上区块，逐帧审看片段。",
+                "description": "用一支英文短片认识 AlphaWink 的三款产品，了解亚毫秒级策略决策、链上区块核验和逐帧审片。",
                 "text": (
-                    "一束光掠过镜头。AlephTX 回放两个模拟市场的行情。第 300 毫秒，两地价格相差 0.20 USDC。第 800 毫秒，价差消失。",
+                    "一束光掠过镜头。AlephTX 逐条回放行情。在两项本地基准测试中，单次策略计算的平均耗时均小于 1 毫秒，不含网络传输和交易所处理时间。",
                     "Oasis Agent 在签名前核验区块。示例中，交易请求指定区块 101，独立核验读到的却是区块 102。签名随即中止。",
                     "胶片向前滚动。Alpha Movie 把这支短片的镜头排入时间轴，供创作者逐帧审看。一束光掠过海面，最后出现 AlphaWink 字标。",
                 ),

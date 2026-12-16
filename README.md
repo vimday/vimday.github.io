@@ -33,8 +33,14 @@ filters. GitHub Pages serves the static files from `master`.
 
 Both homepages play the same 30-second English film. Alpha Movie uses one
 720-frame timeline at 24 fps, with separate framing and titles for desktop
-(1920 × 816) and mobile (864 × 1080). The trading examples are simulations.
-Each WebP poster matches the first frame of the associated cut.
+(1920 × 816) and mobile (864 × 1080). Each WebP poster matches the
+first frame of the associated cut.
+
+The AlephTX figure describes average local strategy computation time in the
+[cross-venue evaluation](https://github.com/AlephTX/aleph-tx/blob/295741b34175d5d020a9c6955a7be64f81864b64/src/strategy/cross_venue.rs#L961)
+and [L2 planning](https://github.com/AlephTX/aleph-tx/blob/295741b34175d5d020a9c6955a7be64f81864b64/src/strategy/relative_value/tests.rs#L809)
+release benchmarks. Timing excludes network and exchange processing.
+The Oasis Agent block check uses a simulated example.
 
 Keep the two English MP4 files, posters, product plates and share image in
 `assets/film/`. Rebuild after replacing assets to update the cache keys.
