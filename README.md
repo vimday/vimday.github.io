@@ -29,6 +29,14 @@ The committed charts can be regenerated with Matplotlib and
 Reports and notes are readable without JavaScript. JavaScript enables the note
 filters. GitHub Pages serves the static files from `master`.
 
+## Brand icons
+
+The small mark uses the A and the last stroke of the W from `assets/brand.svg`.
+The page, ink and accent colors come from `--paper`, `--ink` and `--spark`
+in `assets/site.css`. Keep the SVG's standalone color fallbacks in sync.
+After a change, run `python3 scripts/build_icons.py` with ImageMagick 7 and
+then `python3 scripts/build.py` to refresh references on both language sites.
+
 ## Homepage film
 
 Both homepages play the same 30-second English film. Alpha Movie uses one

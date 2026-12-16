@@ -1,4 +1,4 @@
-<svg class="brand-lockup" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 251.46 64" fill="currentColor" aria-hidden="true" focusable="false">
+<svg class="brand-lockup" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 251.46 64" fill="currentColor" color="var(--ink, #191a19)" aria-hidden="true" focusable="false">
   <!-- A and the final stroke of W share their outlines with the favicon. -->
   <g class="brand-retained brand-a" style="--brand-shift: 92.415px">
     <path fill-rule="evenodd" d="M18.02 15h7.85L37 46.48 38.65 49H30.3l-2.58-7.7H16.18L13.56 49H5.2l12.82-34Zm.32 20.25h7.23l-3.61-10.43-3.62 10.43Z"/>
@@ -11,7 +11,7 @@
     <!-- The first three strokes of W. -->
     <path d="M133.25 15H140.95L148.8 40.35L154.6 15H162L170.95 48.7V49H163.6L158.06 28L151.6 49H144.1Z"/>
   </g>
-  <g class="brand-retained brand-slash" style="--brand-shift: -28.285px">
+  <g class="brand-retained brand-slash" color="var(--spark, #cb411e)" style="--brand-shift: -28.285px">
     <path transform="translate(120.700 0)" d="M41.85 49l.88-2.52h.74l9.38-28.96h-.7l.88-2.52h8.4l-.88 2.52h-.74l-9.38 28.96h.7L50.25 49Z"/>
   </g>
   <g class="brand-letters" style="--brand-shift: -28.285px">

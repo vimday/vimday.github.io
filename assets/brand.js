@@ -30,7 +30,6 @@ function renderBrand() {
   if (progress === lastProgress) return;
   lastProgress = progress;
   brand.style.setProperty("--brand-progress", progress);
-  brand.toggleAttribute("data-compact", progress >= 0.5);
 }
 
 function scheduleBrand() {

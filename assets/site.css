@@ -88,7 +88,6 @@ h2 { font-size: var(--heading); }
   transform-box: fill-box;
   transform-origin: left center;
 }
-.brand[data-compact] .brand-slash, .signature:hover .brand-slash { color: var(--spark); }
 .bar nav { display: flex; align-items: center; gap: inherit; }
 .bar nav a, .language { position: relative; }
 .bar nav a::after, .language::after {
@@ -502,7 +501,7 @@ summary::-webkit-details-marker { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .bar nav a::after, .language::after, .contact, .product-source, .signature span, .loop-toggle { transition: color .25s, background-color .25s, transform .35s var(--ease); }
-  .text-link svg, .showcase svg, .signature .brand-slash { transition: transform .35s var(--ease), color .32s, background-color .3s; }
+  .text-link svg, .showcase svg { transition: transform .35s var(--ease), color .32s, background-color .3s; }
   .text-link:hover svg, .showcase a:hover svg { transform: translateX(.3rem); }
   .stage video { transition: opacity .32s; }
   .loop-toggle:hover, .film-fallback:hover { transform: scale(1.06); background: #0b111a98; }

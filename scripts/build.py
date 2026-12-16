@@ -67,9 +67,10 @@ ASSETS = {
         "assets/film/oasis-agent.webp",
         "assets/film/alpha-movie.webp",
         "favicon.ico",
+        "favicon.svg",
         "favicon-32x32.png",
         "favicon-96x96.png",
-        "apple-touch-icon.png",
+        LOGO,
     )
 }
 
@@ -961,7 +962,7 @@ def structured_data(locale, path):
         "@id": f"{SITE_URL}/#organization",
         "name": "AlphaWink",
         "url": f"{SITE_URL}/",
-        "logo": f"{SITE_URL}/{LOGO}",
+        "logo": f"{SITE_URL}/{ASSETS[LOGO]}",
         "email": CONTACT,
         "description": re.sub(r"<[^>]+>", "", COPY["en"]["alpha"]["intro"]),
         "address": {"@type": "PostalAddress", **ADDRESS},
@@ -1081,7 +1082,8 @@ def write_page(locale, path, name, description, body, *, redirect=None, title=No
   <link rel="icon" href="{root}{ASSETS["favicon.ico"]}" sizes="16x16 32x32 48x48" type="image/x-icon">
   <link rel="icon" href="{root}{ASSETS["favicon-32x32.png"]}" sizes="32x32" type="image/png">
   <link rel="icon" href="{root}{ASSETS["favicon-96x96.png"]}" sizes="96x96" type="image/png">
-  <link rel="apple-touch-icon" href="{root}{ASSETS["apple-touch-icon.png"]}" sizes="180x180">
+  <link rel="icon" href="{root}{ASSETS["favicon.svg"]}" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{root}{ASSETS[LOGO]}" sizes="180x180">
   <link rel="preload" href="{root}assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{root}assets/fonts/baskervville.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{root}{ASSETS["assets/site.css"]}">
