@@ -5,13 +5,21 @@ let frame;
 const header = document.querySelector(".site-header");
 let lastProgress;
 let lastSpread;
+let lastInset;
 
 function renderBrand() {
   frame = undefined;
   const y = window.scrollY;
   header.classList.toggle("scrolled", y > 1);
   if (stage) {
-    const distance = stage.getBoundingClientRect().top + y - header.offsetHeight;
+    const bounds = stage.getBoundingClientRect();
+    // Keep the sole control within reach when the frame extends below the fold.
+    const inset = Math.max(0, Math.round(bounds.bottom - window.innerHeight));
+    if (inset !== lastInset) {
+      stage.style.setProperty("--below-fold", inset + "px");
+      lastInset = inset;
+    }
+    const distance = bounds.top + y - header.offsetHeight;
     const spread = reducedMotion.matches ? 0 : Math.min(1, Math.max(0, y / Math.max(1, distance)));
     if (lastSpread !== spread) {
       stage.style.setProperty("--spread", spread * spread * (3 - 2 * spread));

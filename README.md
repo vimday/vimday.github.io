@@ -31,23 +31,23 @@ filters. GitHub Pages serves the static files from `master`.
 
 ## Homepage film
 
-The homepages share a silent, 10-second loop of the paper sculpture. The
-wide and narrow posters match the first frame of the corresponding video.
-The full film loads on demand. Alpha Movie produced two languages and two
-aspect ratios on one 720-frame timeline, with original piano and strings.
-The two trading examples use illustrative data.
+Both homepages play the same 30-second English film. Alpha Movie uses one
+720-frame timeline at 24 fps, with separate framing and titles for desktop
+(1920 × 816) and mobile (864 × 1080). The trading examples are simulations.
+Each WebP poster matches the first frame of the associated cut.
 
-Keep the four 30-second MP4 files and the posters in `assets/film/`. The
-`seek-en.webp` and `seek-zh.webp` strips contain one 160 × 90 landscape
-thumbnail per second, stacked vertically. If the edit changes, also update
-the chapter positions, transcripts, duration and VideoObject in
-`scripts/build.py`. Rebuild after replacing a cut so its cache key changes.
-Keep production sources, audio stems and offline review pages out of the site.
+Keep the two English MP4 files, posters, product plates and share image in
+`assets/film/`. Rebuild after replacing assets to update the cache keys.
+Update the English and Chinese transcripts and VideoObject in
+`scripts/build.py` when the edit changes. Keep production sources, audio
+stems, working files and offline review pages out of this repository.
 
-Check playback, seeking and chapter links in both languages at phone and
-desktop sizes. With reduced motion or data saving enabled, the cover stays
-still until the visitor chooses to play it. Without JavaScript the film
-link opens the landscape MP4 directly.
+The inline film loops muted. Its one control toggles playback. The transcript
+includes a direct link to the film with sound. Without JavaScript the play
+link opens that file. Check playback in both languages, at both sizes and
+across orientation changes. Confirm that leaving the viewport pauses the film,
+that a manual pause survives scrolling, and that reduced motion and data
+saving keep the poster still until play is requested.
 
 Each research report uses a matching 880 × 580 cover in
 `assets/prints/<id>.webp` on the homepage, in the archive and above the article.

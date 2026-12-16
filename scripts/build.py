@@ -58,8 +58,14 @@ ASSETS = {
         "assets/brand.js",
         "assets/film.js",
         "feed.js",
-        *(f"assets/film/alphawink-{lang}{suffix}.mp4"
-          for lang in ("en", "zh") for suffix in ("", "-portrait")),
+        "assets/film/alphawink-en.mp4",
+        "assets/film/alphawink-en-portrait.mp4",
+        "assets/film/inside-alphawink.jpg",
+        "assets/film/lens.webp",
+        "assets/film/lens-mobile.webp",
+        "assets/film/aleph-tx.webp",
+        "assets/film/oasis-agent.webp",
+        "assets/film/alpha-movie.webp",
         "favicon.ico",
         "favicon-32x32.png",
         "favicon-96x96.png",
@@ -102,28 +108,23 @@ COPY = {
         },
         "alpha": {
             "title_tag": "AlphaWink · Software for trading and film",
-            "title": "AlphaWink builds tools for traders and filmmakers.",
-            "lead": "Replay a market, check a trade on-chain, or edit a film.",
+            "title": "Software for trading<br>and filmmaking.",
+            "lead": "AlphaWink builds tools to replay markets, check on-chain risk and review films frame by frame.",
             "intro": "Explore AlephTX for market replay, Oasis Agent for on-chain research and risk checks, and Alpha Movie for short film production.",
             "film": {
                 "name": "Inside AlphaWink",
-                "watch": "Play Inside AlphaWink, 30 seconds",
-                "image": "Layers of blue paper rise and fall like a market chart. A red sheet marks one moment.",
-                "play": "Play cover animation",
-                "pause": "Pause cover animation",
-                "close": "Close film",
-                "controls": ("Play", "Pause", "Mute", "Unmute", "Enter fullscreen", "Exit fullscreen", "Seek"),
-                "retry": "Open the film directly",
-                "credit": "Made with Alpha Movie",
+                "watch": "Watch Inside AlphaWink with sound",
+                "play": "Play film",
+                "pause": "Pause film",
                 "transcript": "Film transcript",
-                "description": "A 30-second look at market replay, on-chain risk checks and a frame-by-frame edit across three AlphaWink products.",
+                "credit": "Made with Alpha Movie",
+                "description": "Three ways to examine a moment, from a change in market prices to a block check and a film edit.",
                 "text": (
-                    "A boat crosses the harbour. Its wake becomes a wave of paper. AlephTX replays the market in the order updates arrived. In this example, an order came in 68 milliseconds before the next quote.",
-                    "A red glass block comes into focus. Oasis Agent checks a decision against a specific block. At block 21,304,626, the example order would raise exposure from 92 to 104, above the limit of 100. The order is held.",
-                    "A strip of film unrolls. Alpha Movie brings the storyboard and the cut together for frame-by-frame review. The shots in this film appear on its timeline. Music fades as the AlphaWink name appears.",
+                    "Light moves across a cinema lens. AlephTX replays two simulated markets. A gap of 0.20 USDC opens at 300 milliseconds and closes at 800 milliseconds.",
+                    "Oasis Agent checks the block before signing. In the example the proposed block is 101, but the independent check finds 102. Signing stops.",
+                    "A strip of film advances. Alpha Movie brings the shots from this film onto a timeline for frame-by-frame review. Light glints on the water, then the AlphaWink wordmark appears.",
                 ),
             },
-            "explore": "Explore",
             "browse": "All products",
             "contact": "Contact us",
             "featured": "Selected research",
@@ -215,7 +216,7 @@ COPY = {
                 "architecture": {
                     "title": "One storyboard for the whole film",
                     "summary": "Two shots can share one take. A single shot can combine generated footage, recorded dialogue and a locally drawn screen. Alpha Movie keeps the edit and the list of material to produce in one JSON file.",
-                    "detail": "For Inside AlphaWink we edited nine shots on a 720-frame timeline. The two language versions share the same animation and score. We can change the words on screen without making a new take.",
+                    "detail": "We made Inside AlphaWink from one edit. The widescreen and mobile versions share the same cut points, with the type and framing composed separately for each screen.",
                     "steps": ("Storyboard", "Production plan", "Frame review"),
                     "flow": "From script to cut",
                     "links": (
@@ -313,28 +314,23 @@ COPY = {
         },
         "alpha": {
             "title_tag": "AlphaWink · 交易与短片制作工具",
-            "title": "AlphaWink 为交易者和创作者开发软件。",
-            "lead": "<span>回放行情，</span><span>核对链上风险，</span><span>逐帧审看一部短片。</span>",
+            "title": "交易软件与<br>短片创作工具。",
+            "lead": "用 AlphaWink 回放市场行情，核查链上风险，逐帧审看短片。",
             "intro": "用 AlephTX 回放行情，借助 Oasis Agent 追溯链上证据、检查交易风险，用 Alpha Movie 制作短片。",
             "film": {
-                "name": "走进 AlphaWink",
-                "watch": "播放《走进 AlphaWink》，时长 30 秒",
-                "image": "蓝色纸张起伏如行情曲线，一页朱红标出其中一刻。",
-                "play": "播放封面动画",
-                "pause": "暂停封面动画",
-                "close": "关闭影片",
-                "controls": ("播放", "暂停", "静音", "取消静音", "进入全屏", "退出全屏", "播放进度"),
-                "retry": "直接打开影片",
-                "credit": "由 Alpha Movie 制作",
+                "name": "Inside AlphaWink",
+                "watch": "观看英文原声版《走进 AlphaWink》",
+                "play": "播放影片",
+                "pause": "暂停影片",
                 "transcript": "影片文字版",
-                "description": "30 秒认识三款产品，从回放行情、核对链上风险，到逐帧审看这支短片。",
+                "credit": "由 Alpha Movie 制作",
+                "description": "用一支英文短片认识 AlphaWink 的三款产品，回放市场价差，核验链上区块，逐帧审看片段。",
                 "text": (
-                    "帆船驶过海面，水波化成层叠的纸页。AlephTX 按行情抵达的顺序回放市场。示例中，订单先到，68 毫秒后才收到下一笔报价。",
-                    "一枚红色玻璃方块落入画面。Oasis Agent 回到指定区块核对风险。示例中，在区块 21,304,626 下单会让敞口从 92 升到 104，超过 100 的限额。系统拦下了这笔订单。",
-                    "胶片展开。Alpha Movie 把分镜和成片放在同一条时间轴上，方便逐帧审看。短片里的镜头再次出现。画面落在 AlphaWink 字标上，音乐淡出。",
+                    "一束光掠过镜头。AlephTX 回放两个模拟市场的行情。第 300 毫秒，两地价格相差 0.20 USDC。第 800 毫秒，价差消失。",
+                    "Oasis Agent 在签名前核验区块。示例中，交易请求指定区块 101，独立核验读到的却是区块 102。签名随即中止。",
+                    "胶片向前滚动。Alpha Movie 把这支短片的镜头排入时间轴，供创作者逐帧审看。一束光掠过海面，最后出现 AlphaWink 字标。",
                 ),
             },
-            "explore": "了解",
             "browse": "全部产品",
             "contact": "联系我们",
             "featured": "研究选读",
@@ -426,7 +422,7 @@ COPY = {
                 "architecture": {
                     "title": "一份分镜，贯穿整部短片",
                     "summary": "两个镜头可以共用一条素材，一个镜头也可以由生成画面、单独录制的对白和本地绘制的屏幕组成。Alpha Movie 用一份 JSON 分镜记录剪辑顺序和每个镜头需要的素材。",
-                    "detail": "首页的《走进 AlphaWink》有 9 个镜头、720 帧。中英文版共用动画和配乐。修改屏幕上的一句话，只需重新排字，无须重新取材。",
+                    "detail": "首页的英文短片《走进 AlphaWink》共用一条剪辑时间轴。宽银幕版和手机竖版的剪辑点相同，画面构图和文字排版则分别设计。",
                     "steps": ("剧本分镜", "取材计划", "逐帧审片"),
                     "flow": "短片制作流程",
                     "links": (
@@ -558,17 +554,8 @@ def icon(name, size=20):
     shapes = {
         "play": '<path d="M6 4.8a1 1 0 0 1 1.5-.86l12 7.2a1 1 0 0 1 0 1.72l-12 7.2a1 1 0 0 1-1.5-.86Z" fill="currentColor" stroke="none"/>',
         "pause": '<path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" stroke="none"/>',
-        "film": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 4v16M18 4v16M2 9h4m-4 6h4m12 0h4m-4-6h4M6 12h12"/>',
-        "close": '<path d="M5 5l14 14M19 5 5 19"/>',
-        "sound": '<path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/>',
-        "mute": '<path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/>',
-        "full": '<path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/>',
-        "exit": '<path d="M10 4v6H4m10-6v6h6M4 14h6v6m4 0v-6h6"/>',
         "arrow": '<path d="M3 12h17m-7-7 7 7-7 7"/>',
         "up": '<path d="M12 20V4m-7 7 7-7 7 7"/>',
-        "aleph": '<path d="M2 8c7 0 8-8 14-4l6 4M2 12c7 0 8-8 14-4l6 4M2 16c7 0 8-8 14-4l6 4M2 20c7 0 8-8 14-4l6 4"/>',
-        "oasis": '<path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/>',
-        "movie": '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 5v14M17 5v14M2 10h5M2 14h5m10-4h5m-5 4h5"/>',
     }
     return (f'<svg class="i-{name}" width="{size}" height="{size}" viewBox="0 0 24 24" '
             'fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" '
@@ -577,100 +564,58 @@ def icon(name, size=20):
 
 def film_figure(locale, root, here):
     film = COPY[locale]["alpha"]["film"]
-    media = f"{root}assets/film"
-    wide = root + ASSETS[f"assets/film/alphawink-{locale}.mp4"]
-    portrait = root + ASSETS[f"assets/film/alphawink-{locale}-portrait.mp4"]
+    wide = root + ASSETS["assets/film/alphawink-en.mp4"]
+    portrait = root + ASSETS["assets/film/alphawink-en-portrait.mp4"]
     transcript = "".join(f"<p>{escape(line)}</p>" for line in film["text"])
-    cues = "".join(
-        f'<button type="button" data-time="{start}">{name}</button>'
-        for start, (_, _, name, *_) in zip((2, 10, 18), PROJECTS, strict=True)
-    )
-    end_links = "".join(
-        f'<a href="{here}products/#{slug}">{name} {icon("arrow", 15)}</a>'
-        for _, slug, name, *_ in PROJECTS
-    )
-    play, pause, mute, sound, full, leave, seek = film["controls"]
     return f"""
       <figure class="film" id="film">
         <div class="stage">
           <picture>
-            <source media="(max-width: 40rem)" srcset="{media}/paper-narrow.webp">
-            <img src="{media}/paper-wide.webp" alt="{film["image"]}" width="1920" height="1080" fetchpriority="high">
+            <source media="(max-width: 40rem) and (orientation: portrait)" srcset="{root}{ASSETS["assets/film/lens-mobile.webp"]}">
+            <img src="{root}{ASSETS["assets/film/lens.webp"]}" alt="" width="1920" height="816" fetchpriority="high">
           </picture>
-          <video class="ambient" muted loop playsinline preload="none" aria-hidden="true"
-                 data-wide="{media}/paper-wide.mp4" data-small="{media}/paper-narrow.mp4"></video>
-          <a class="watch-film" href="{wide}"
-             data-portrait="{portrait}" aria-label="{film["watch"]}">
-            <span class="play-mark">{icon("play", 26)}</span>
-            <span class="film-name">{film["name"]}</span>
-            <span class="duration">0:30</span>
-          </a>
-          <button type="button" class="loop-toggle" hidden data-play="{film["play"]}" data-pause="{film["pause"]}">
-            {icon("play", 18)}{icon("pause", 18)}
+          <video muted playsinline loop preload="none" lang="en" aria-label="{film["name"]}"
+                 aria-describedby="film-copy" data-wide="{wide}" data-small="{portrait}"></video>
+          <a class="film-fallback" href="{wide}" aria-label="{film["watch"]}">{icon("play", 22)}</a>
+          <button class="loop-toggle" type="button" hidden aria-label="{film["play"]}"
+                  data-play="{film["play"]}" data-pause="{film["pause"]}">
+            <svg class="progress" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="23" pathLength="1"/>
+            </svg>
+            {icon("play", 20)}{icon("pause", 20)}
           </button>
         </div>
         <figcaption>
-          <a href="{here}products/#alpha-movie">{icon("film", 17)} {film["credit"]}</a>
+          <a href="{here}products/#alpha-movie">{film["credit"]}</a>
           <details>
             <summary>{film["transcript"]}</summary>
-            {transcript}
+            <div id="film-copy">{transcript}<a href="{wide}">{film["watch"]} ↗</a></div>
           </details>
         </figcaption>
       </figure>
-      <dialog class="cinema" aria-label="{film["name"]}">
-        <div class="player">
-          <video controls playsinline preload="none" aria-label="{film["name"]}"></video>
-          <div class="theatre-head">
-            <span>{film["name"]}</span>
-            <button type="button" class="dismiss" aria-label="{film["close"]}" autofocus>{icon("close", 25)}</button>
-          </div>
-          <button type="button" class="resume" aria-label="{play}">{icon("play", 32)}</button>
-          <div class="transport">
-            <div class="track">
-              <div class="scrub-preview" hidden><span></span></div>
-              <input type="range" aria-label="{seek}" min="0" max="30" step="0.1" value="0">
-            </div>
-            <div class="controls">
-              <button type="button" class="playback" aria-label="{play}" data-alt="{pause}">{icon("play")}{icon("pause")}</button>
-              <time>0:00</time><span class="total">/ 0:30</span>
-              <div class="chapters">{cues}</div>
-              <button type="button" class="volume" aria-label="{mute}" data-alt="{sound}">{icon("sound")}{icon("mute")}</button>
-              <button type="button" class="fullscreen" aria-label="{full}" data-alt="{leave}">{icon("full")}{icon("exit")}</button>
-            </div>
-          </div>
-          <nav class="next-products" aria-label="{COPY[locale]["nav"][2]}" hidden>{end_links}</nav>
-          <a class="film-error" href="{wide}" hidden>{film["retry"]} ↗</a>
-        </div>
-      </dialog>
       <script src="{root}{ASSETS["assets/film.js"]}" defer></script>"""
+
+
+def product_plate(root, slug):
+    asset = ASSETS[f"assets/film/{slug}.webp"]
+    return f'<img class="product-plate" src="{root}{asset}" width="1440" height="1080" loading="lazy" alt="">'
 
 
 def home_products(locale, root, here):
     copy = COPY[locale]
-    entries, pictures = [], []
-    for index, (key, slug, name, *_) in enumerate(PROJECTS):
-        link = f"{here}products/#{slug}"
-        image = f'<img src="{root}assets/film/{slug}.webp" width="1376" height="768" alt="" loading="lazy">'
-        entries.append(f"""
-          <details name="projects"{" open" if index == 0 else ""}>
-            <summary>{icon(key, 28)}<h3>{name}</h3></summary>
-            <div>
-              {image}
-              <p>{copy["products"][key]["short"]}</p>
-              <a class="text-link" href="{link}">{copy["alpha"]["explore"]} {name} {icon("arrow")}</a>
-            </div>
-          </details>""")
-        pictures.append(f'<a href="{link}" aria-label="{name}">{image}</a>')
+    cards = "".join(f"""
+        <a href="{here}products/#{slug}">
+          <div class="plate">{product_plate(root, slug)}</div>
+          <h3>{name} {icon("arrow", 25)}</h3>
+          <p>{copy["products"][key]["short"]}</p>
+        </a>""" for key, slug, name, *_ in PROJECTS)
     return f"""
     <section class="home-products section" aria-labelledby="products-title">
       <div class="section-header">
         <h2 id="products-title">{copy["nav"][2]}</h2>
         <a class="text-link" href="{here}products/">{copy["alpha"]["browse"]} {icon("arrow")}</a>
       </div>
-      <div class="showcase">
-        <div class="project-list">{"".join(entries)}
-        </div>
-        <div class="exhibit">{"".join(pictures)}</div>
+      <div class="showcase">{cards}
       </div>
     </section>"""
 
@@ -850,7 +795,7 @@ def products(locale, root):
       <article class="product" id="{slug}" aria-labelledby="{slug}-title">
         <header class="product-heading">
           <h2 id="{slug}-title">{name}</h2>
-          <img class="product-plate" src="{root}assets/film/{slug}.webp" width="1376" height="768" loading="lazy" alt="">
+          {product_plate(root, slug)}
           <p>{escape(fields["summary"])}</p>
           <dl class="repo-facts" aria-label="{copy["facts_label"]} · {name} · {REPO_FACTS_AS_OF}">{facts}</dl>
           <div class="product-actions">
@@ -1040,11 +985,11 @@ def structured_data(locale, path):
             "@type": "VideoObject",
             "name": film["name"],
             "description": film["description"],
-            "thumbnailUrl": f"{SITE_URL}/assets/film/inside-alphawink.jpg",
-            "contentUrl": f"{SITE_URL}/assets/film/alphawink-{locale}.mp4",
+            "thumbnailUrl": f"{SITE_URL}/{ASSETS['assets/film/inside-alphawink.jpg']}",
+            "contentUrl": f"{SITE_URL}/{ASSETS['assets/film/alphawink-en.mp4']}",
             "uploadDate": "2026-12-16",
             "duration": "PT30S",
-            "inLanguage": lang,
+            "inLanguage": "en",
             "publisher": {"@id": f"{SITE_URL}/#organization"},
         })
     if path == "products/":
@@ -1110,7 +1055,7 @@ def write_page(locale, path, name, description, body, *, redirect=None, title=No
     head_links = f'\n  <link rel="canonical" href="{canonical}">{alternates}' if not not_found else ""
     meta_description = escape(description, quote=True)
     og_locale = "zh_CN" if locale == "zh" else "en_US"
-    og_image = "assets/film/inside-alphawink.jpg" if not path else OG_IMAGE
+    og_image = ASSETS["assets/film/inside-alphawink.jpg"] if not path else OG_IMAGE
     robots = "" if indexed else '\n  <meta name="robots" content="noindex, follow">'
     social = f"""
   <meta property="og:type" content="website">
