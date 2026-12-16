@@ -11,8 +11,19 @@ Notes appear newest first. Include a primary source and what would weaken the
 finding. Market mechanics and research methods appear in the research archive. Notes tagged
 `data` appear under Engineering notes on About.
 
-Page copy lives in `scripts/build.py`. After updating the copy or notes, run
-`python3 scripts/build.py` and commit the generated HTML alongside its source.
+Page copy lives in `scripts/build.py`. After updating copy, notes or assets,
+rebuild and check the site offline.
+
+```sh
+python3 scripts/build.py
+python3 scripts/check_site.py
+```
+
+Commit the generated HTML alongside its source. The check verifies internal
+links, anchors, asset versions, sitemap entries and a single language switch
+in the footer of each page. Keep section IDs identical across translations
+so switching languages can preserve the current fragment.
+
 Long-form reports use metadata in `content/research/index.json` and HTML
 fragments in `content/research/<id>/en.html` and `zh.html`. Give each report
 a stable ID and optionally an `updated` date for a substantive revision.

@@ -1,10 +1,11 @@
 const homeNotes = document.currentScript.dataset.homeNotes;
 if (homeNotes !== undefined) {
   const noteAnchors = new Set(homeNotes ? ["feed", "notes", ...homeNotes.split(" ")] : []);
+  const productAnchors = new Set(["research-walkthrough", "method-title"]);
   function followMovedSection() {
     const section = window.location.hash.slice(1);
-    const path = section === "research-walkthrough" ? "products/" : noteAnchors.has(section) ? "research/" : "";
-    if (path) window.location.replace(path + window.location.hash);
+    if (productAnchors.has(section)) window.location.replace("products/" + window.location.hash);
+    else if (noteAnchors.has(section)) window.location.replace("research/" + window.location.hash);
   }
   followMovedSection();
   window.addEventListener("hashchange", followMovedSection);
@@ -26,6 +27,16 @@ if (filters && empty && notes.length > 0) {
     empty.hidden = notes.some((note) => !note.hidden);
   }
 
+  function revealLinkedNote() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.hidden && notes.includes(target)) {
+      showCategory("all");
+      target.scrollIntoView();
+    }
+  }
+
+  window.addEventListener("hashchange", revealLinkedNote);
+  window.addEventListener("pageshow", revealLinkedNote);
   filters.hidden = false;
   filters.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-filter]");

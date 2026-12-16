@@ -67,10 +67,14 @@
   for (const event of ["play", "pause"]) {
     film.addEventListener(event, () => showPlaying(!film.paused));
   }
+  let lastPlayed = 0;
   film.addEventListener("timeupdate", () => {
-    if (film.duration) {
-      button.style.setProperty("--played", film.currentTime / film.duration);
-    }
+    if (!film.duration) return;
+    const played = film.currentTime / film.duration;
+    // Reset the ring immediately when the film loops.
+    button.classList.toggle("advancing", played > lastPlayed);
+    button.style.setProperty("--played", played);
+    lastPlayed = played;
   });
   film.addEventListener("error", () => {
     failed = true;

@@ -3,6 +3,7 @@
 import json
 import re
 from datetime import date
+from functools import cache
 from hashlib import sha256
 from html import escape
 from pathlib import Path
@@ -15,14 +16,14 @@ LEGAL_CONTENT = ROOT / "content" / "legal"
 SITE_URL = "https://alphawink.com"
 CONTACT = "hi@alphawink.com"
 GITHUB = "https://github.com/vimday"
-ROUTES = ("", "products/", "about/")
-NAV_ROUTES = ("", "research/", "products/", "about/")
+ROUTES = {"": "alpha", "products/": "products", "about/": "about"}
+NAV_ROUTES = ("products/", "research/", "about/")
 ENGINEERING_ROUTE = "engineering/"
 LEGAL_ROUTES = ("privacy", "terms")
 LEGAL_UPDATED = "2026-12-08"
 SITE_UPDATED = "2026-12-16"
 SECURITY_TXT_EXPIRES = "2027-12-01T00:00:00Z"
-OG_IMAGE = "assets/og.png"
+OG_IMAGE = "assets/film/inside-alphawink.jpg"
 LOGO = "apple-touch-icon.png"
 # Company profiles shown in the footer and listed as sameAs in structured data.
 # Add the LinkedIn company page here once it exists.
@@ -51,32 +52,11 @@ REPO_FACTS = {
     "oasis": {"commits": "460+", "since": "2026-09", "languages": "Python · Solidity · Rust", "license": None},
     "movie": {"commits": None, "since": "2026-12", "languages": "Python · JavaScript", "license": "MIT"},
 }
-ASSETS = {
-    path: f"{path}?v={sha256((ROOT / path).read_bytes()).hexdigest()[:10]}"
-    for path in (
-        "assets/site.css",
-        "assets/brand.js",
-        "assets/film.js",
-        "feed.js",
-        "assets/film/alphawink-en.mp4",
-        "assets/film/alphawink-en-portrait.mp4",
-        "assets/film/inside-alphawink.jpg",
-        "assets/film/lens.webp",
-        "assets/film/lens-mobile.webp",
-        "assets/film/aleph-tx.webp",
-        "assets/film/oasis-agent.webp",
-        "assets/film/alpha-movie.webp",
-        "favicon.ico",
-        "favicon.svg",
-        "favicon-32x32.png",
-        "favicon-96x96.png",
-        LOGO,
-    )
-}
 
 COPY = {
     "en": {
-        "nav": ("Home", "Research", "Products", "About"),
+        "nav": {"": "Home", "products/": "Products", "research/": "Research", "about/": "About"},
+        "menu": "Menu",
         "skip": "Skip to content",
         "nav_label": "Site navigation",
         "footer": {
@@ -89,7 +69,7 @@ COPY = {
         },
         "not_found": {
             "title": "Page not found",
-            "intro": "This address does not match a page on alphawink.com. It may have moved when we reorganised the site.",
+            "intro": "The page you’re looking for has moved or no longer exists.",
             "home": "Go to the homepage",
             "products": "Products",
         },
@@ -284,7 +264,8 @@ COPY = {
         },
     },
     "zh": {
-        "nav": ("首页", "研究", "产品", "关于"),
+        "nav": {"": "首页", "products/": "产品", "research/": "研究", "about/": "关于"},
+        "menu": "菜单",
         "skip": "跳到正文",
         "nav_label": "网站导航",
         "footer": {
@@ -296,8 +277,7 @@ COPY = {
             "links": "站点信息",
         },
         "not_found": {
-            "intro": "这个地址没有对应的页面，可能在网站调整时已经移动。",
-            "home": "中文首页",
+            "intro": "你访问的页面已移至其他地址或已下线。",
         },
         "legal": {
             "updated": "最后更新",
@@ -492,6 +472,12 @@ COPY = {
 }
 
 
+@cache
+def versioned(path):
+    digest = sha256((ROOT / path).read_bytes()).hexdigest()[:10]
+    return f"{path}?v={digest}"
+
+
 def read_notes():
     notes = json.loads((ROOT / "opportunities.json").read_text(encoding="utf-8"))
     ids = set()
@@ -544,6 +530,10 @@ def report_path(report):
     return f'research/{report["id"]}/'
 
 
+def report_cover(report):
+    return versioned(f'assets/prints/{report["id"]}.webp')
+
+
 def report_meta(report, locale):
     topic = escape(report[locale]["topic"])
     day = report["date"]
@@ -556,6 +546,7 @@ def icon(name, size=20):
         "play": '<path d="M6 4.8a1 1 0 0 1 1.5-.86l12 7.2a1 1 0 0 1 0 1.72l-12 7.2a1 1 0 0 1-1.5-.86Z" fill="currentColor" stroke="none"/>',
         "pause": '<path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" stroke="none"/>',
         "arrow": '<path d="M3 12h17m-7-7 7 7-7 7"/>',
+        "globe": '<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/>',
         "up": '<path d="M12 20V4m-7 7 7-7 7 7"/>',
     }
     return (f'<svg class="i-{name}" width="{size}" height="{size}" viewBox="0 0 24 24" '
@@ -565,15 +556,15 @@ def icon(name, size=20):
 
 def film_figure(locale, root, here):
     film = COPY[locale]["alpha"]["film"]
-    wide = root + ASSETS["assets/film/alphawink-en.mp4"]
-    portrait = root + ASSETS["assets/film/alphawink-en-portrait.mp4"]
+    wide = root + versioned("assets/film/alphawink-en.mp4")
+    portrait = root + versioned("assets/film/alphawink-en-portrait.mp4")
     transcript = "".join(f"<p>{escape(line)}</p>" for line in film["text"])
     return f"""
       <figure class="film" id="film">
         <div class="stage">
           <picture>
-            <source media="(max-width: 40rem) and (orientation: portrait)" srcset="{root}{ASSETS["assets/film/lens-mobile.webp"]}">
-            <img src="{root}{ASSETS["assets/film/lens.webp"]}" alt="" width="1920" height="816" fetchpriority="high">
+            <source media="(max-width: 40rem) and (orientation: portrait)" srcset="{root}{versioned("assets/film/lens-mobile.webp")}">
+            <img src="{root}{versioned("assets/film/lens.webp")}" alt="" width="1920" height="816" fetchpriority="high">
           </picture>
           <video muted playsinline loop preload="none" lang="en" aria-label="{film["name"]}"
                  aria-describedby="film-copy" data-wide="{wide}" data-small="{portrait}"></video>
@@ -594,11 +585,11 @@ def film_figure(locale, root, here):
           </details>
         </figcaption>
       </figure>
-      <script src="{root}{ASSETS["assets/film.js"]}" defer></script>"""
+      <script src="{root}{versioned("assets/film.js")}" defer></script>"""
 
 
 def product_plate(root, slug):
-    asset = ASSETS[f"assets/film/{slug}.webp"]
+    asset = versioned(f"assets/film/{slug}.webp")
     return f'<img class="product-plate" src="{root}{asset}" width="1440" height="1080" loading="lazy" alt="">'
 
 
@@ -613,7 +604,7 @@ def home_products(locale, root, here):
     return f"""
     <section class="home-products section" aria-labelledby="products-title">
       <div class="section-header">
-        <h2 id="products-title">{copy["nav"][2]}</h2>
+        <h2 id="products-title">{copy["nav"]["products/"]}</h2>
         <a class="text-link" href="{here}products/">{copy["alpha"]["browse"]} {icon("arrow")}</a>
       </div>
       <div class="showcase">{cards}
@@ -629,7 +620,7 @@ def home(locale, root, here, notes, reports):
     selection.extend(r for r in reports if r is not lead)
     stories = "".join(f"""
         <a href="{here}{report_path(report)}">
-          <div class="cover"><img src="{root}assets/prints/{report["id"]}.webp" alt="" width="880" height="580" loading="lazy"></div>
+          <div class="cover"><img src="{root}{report_cover(report)}" alt="" width="880" height="580" loading="lazy"></div>
           {report_meta(report, locale)}
           <h3>{escape(report[locale]["title"])}</h3>
         </a>""" for report in selection[:3])
@@ -648,7 +639,7 @@ def home(locale, root, here, notes, reports):
       <div class="stories">{stories}
       </div>
     </section>
-    <script src="{root}{ASSETS["feed.js"]}" data-home-notes="{escape(note_ids, quote=True)}" defer></script>"""
+    <script src="{root}{versioned("feed.js")}" data-home-notes="{escape(note_ids, quote=True)}" defer></script>"""
 
 
 def research_archive(reports, notes, locale):
@@ -656,7 +647,7 @@ def research_archive(reports, notes, locale):
     root = "../../" if locale == "zh" else "../"
     entries = "".join(f"""
       <article class="report-entry">
-        <img class="report-print" src="{root}assets/prints/{report["id"]}.webp" alt="" width="880" height="580" loading="lazy">
+        <img class="report-print" src="{root}{report_cover(report)}" alt="" width="880" height="580" loading="lazy">
         {report_meta(report, locale)}
         <h2><a href="../{report_path(report)}">{escape(report[locale]["title"])}</a></h2>
         <p>{escape(report[locale]["summary"])}</p>
@@ -698,7 +689,7 @@ def report_body(report, locale):
           <ul>{contents}</ul>
         </nav>
         <div class="report-prose">
-          <img class="report-cover" src="{root}assets/prints/{report["id"]}.webp" width="880" height="580" alt="">
+          <img class="report-cover" src="{root}{report_cover(report)}" width="880" height="580" alt="">
 {body}
           <div class="report-end"><a class="text-link" href="../"><span aria-hidden="true">←</span> {copy["back"]}</a></div>
         </div>
@@ -749,7 +740,7 @@ def research_notes(locale, root, notes, copy):
       </div>
       <p id="empty" class="empty" hidden>{copy["empty"]}</p>
     </section>
-    <script src="{root}{ASSETS["feed.js"]}" defer></script>"""
+    <script src="{root}{versioned("feed.js")}" defer></script>"""
 
 
 def page_intro(title, intro, eyebrow="", extra="", *, masthead=False):
@@ -922,18 +913,17 @@ def redirect_engineering_page(locale):
                page_intro(copy["moved"], copy["founder_intro"], extra=link), redirect=target)
 
 
-def render(locale, page, notes, reports):
+def render(locale, path, notes, reports):
     copy = COPY[locale]
-    path = ROUTES[page]
-    name = copy["nav"][NAV_ROUTES.index(path)]
-    section = copy[("alpha", "products", "about")[page]]
+    name = copy["nav"][path]
+    section = copy[ROUTES[path]]
     description = re.sub(r"<[^>]+>", "", section["intro"])
     root = "../" * (path.count("/") + (locale == "zh")) or "./"
     here = root + ("zh/" if locale == "zh" else "")
-    if page == 0:
+    if path == "":
         market_notes = [note for note in notes if note["category"] != "data"]
         body = home(locale, root, here, market_notes, reports)
-    elif page == 1:
+    elif path == "products/":
         body = products(locale, root)
     else:
         engineering_notes = [note for note in notes if note["category"] == "data"]
@@ -954,15 +944,14 @@ def write_legal_pages(locale):
         write_page(locale, f"{page}/", title, description, body)
 
 
-def structured_data(locale, path):
-    """JSON-LD describing the company, the site and, on Products, the software."""
+def structured_data(locale, path, canonical, image_url, report):
     lang = "zh-Hans" if locale == "zh" else "en"
     organization = {
         "@type": "Organization",
         "@id": f"{SITE_URL}/#organization",
         "name": "AlphaWink",
         "url": f"{SITE_URL}/",
-        "logo": f"{SITE_URL}/{ASSETS[LOGO]}",
+        "logo": f"{SITE_URL}/{versioned(LOGO)}",
         "email": CONTACT,
         "description": re.sub(r"<[^>]+>", "", COPY["en"]["alpha"]["intro"]),
         "address": {"@type": "PostalAddress", **ADDRESS},
@@ -986,19 +975,34 @@ def structured_data(locale, path):
             "@type": "VideoObject",
             "name": film["name"],
             "description": film["description"],
-            "thumbnailUrl": f"{SITE_URL}/{ASSETS['assets/film/inside-alphawink.jpg']}",
-            "contentUrl": f"{SITE_URL}/{ASSETS['assets/film/alphawink-en.mp4']}",
+            "thumbnailUrl": image_url,
+            "contentUrl": f"{SITE_URL}/{versioned('assets/film/alphawink-en.mp4')}",
             "uploadDate": "2026-12-16",
             "duration": "PT30S",
             "inLanguage": "en",
             "publisher": {"@id": f"{SITE_URL}/#organization"},
+        })
+    if report:
+        fields = report[locale]
+        graph.append({
+            "@type": "Article",
+            "url": canonical,
+            "headline": fields["title"],
+            "description": fields["summary"],
+            "articleSection": fields["topic"],
+            "inLanguage": lang,
+            "image": image_url,
+            "datePublished": report["date"],
+            "dateModified": report.get("updated", report["date"]),
+            "publisher": {"@id": organization["@id"]},
+            "isPartOf": {"@id": f"{SITE_URL}/#website"},
         })
     if path == "products/":
         for key, slug, name, repo, *_ in PROJECTS:
             graph.append({
                 "@type": "SoftwareApplication",
                 "name": name,
-                "url": f"{SITE_URL}/{'zh/' if locale == 'zh' else ''}products/#{slug}",
+                "url": f"{canonical}#{slug}",
                 "codeRepository": repo,
                 "applicationCategory": "MultimediaApplication" if key == "movie" else "FinanceApplication",
                 "operatingSystem": "Linux, macOS",
@@ -1011,7 +1015,8 @@ def structured_data(locale, path):
     return data.replace("</", "<\\/")
 
 
-def write_page(locale, path, name, description, body, *, redirect=None, title=None, indexed=True, not_found=False):
+def write_page(locale, path, name, description, body, *, redirect=None, title=None,
+               indexed=True, not_found=False, report=None):
     copy = COPY[locale]
     lang = "zh-Hans" if locale == "zh" else "en"
     route = ("zh/" if locale == "zh" else "") + path
@@ -1025,11 +1030,10 @@ def write_page(locale, path, name, description, body, *, redirect=None, title=No
         current["research/"] = ' aria-current="location"'
     if path == ENGINEERING_ROUTE:
         current["about/"] = ' aria-current="location"'
-    nav = [
-        f'      <a href="{here}{nav_path}"{current.get(nav_path, "")}>{label}</a>'
-        for nav_path, label in zip(NAV_ROUTES, copy["nav"], strict=True)
-    ]
-    nav_links = "\n".join((nav[2], nav[1], nav[3]))
+    nav_links = "\n".join(
+        f'        <a href="{here}{route_path}"{current.get(route_path, "")}>{copy["nav"][route_path]}</a>'
+        for route_path in NAV_ROUTES
+    )
     footer = copy["footer"]
     legal_links = "\n".join(
         f'        <a href="{here}{page}/"{current.get(page + "/", "")}>{copy["legal"][page][0]}</a>'
@@ -1056,20 +1060,21 @@ def write_page(locale, path, name, description, body, *, redirect=None, title=No
     head_links = f'\n  <link rel="canonical" href="{canonical}">{alternates}' if not not_found else ""
     meta_description = escape(description, quote=True)
     og_locale = "zh_CN" if locale == "zh" else "en_US"
-    og_image = ASSETS["assets/film/inside-alphawink.jpg"] if not path else OG_IMAGE
+    image_url = f"{SITE_URL}/{report_cover(report) if report else versioned(OG_IMAGE)}"
+    width, height = (880, 580) if report else (1200, 630)
     robots = "" if indexed else '\n  <meta name="robots" content="noindex, follow">'
     social = f"""
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{"article" if report else "website"}">
   <meta property="og:site_name" content="AlphaWink">
   <meta property="og:title" content="{escape(page_title, quote=True)}">
   <meta property="og:description" content="{meta_description}">
   <meta property="og:url" content="{canonical}">
-  <meta property="og:image" content="{SITE_URL}/{og_image}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="{image_url}">
+  <meta property="og:image:width" content="{width}">
+  <meta property="og:image:height" content="{height}">
   <meta property="og:locale" content="{og_locale}">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{structured_data(locale, path)}</script>""" if indexed else ""
+  <script type="application/ld+json">{structured_data(locale, path, canonical, image_url, report)}</script>""" if indexed else ""
     html = f"""<!-- Copyright 2025 vimday; SPDX-License-Identifier: Apache-2.0 -->
 <!doctype html>
 <html lang="{lang}">
@@ -1079,40 +1084,35 @@ def write_page(locale, path, name, description, body, *, redirect=None, title=No
   <meta name="description" content="{meta_description}">
   <meta name="theme-color" content="#f9f8f4">{robots}
   <title>{escape(page_title)}</title>
-  <link rel="icon" href="{root}{ASSETS["favicon.ico"]}" sizes="16x16 32x32 48x48" type="image/x-icon">
-  <link rel="icon" href="{root}{ASSETS["favicon-32x32.png"]}" sizes="32x32" type="image/png">
-  <link rel="icon" href="{root}{ASSETS["favicon-96x96.png"]}" sizes="96x96" type="image/png">
-  <link rel="icon" href="{root}{ASSETS["favicon.svg"]}" sizes="any" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="{root}{ASSETS[LOGO]}" sizes="180x180">
+  <link rel="icon" href="{root}{versioned("favicon.ico")}" sizes="16x16 32x32 48x48" type="image/x-icon">
+  <link rel="icon" href="{root}{versioned("favicon-32x32.png")}" sizes="32x32" type="image/png">
+  <link rel="icon" href="{root}{versioned("favicon-96x96.png")}" sizes="96x96" type="image/png">
+  <link rel="icon" href="{root}{versioned("favicon.svg")}" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{root}{versioned(LOGO)}" sizes="180x180">
   <link rel="preload" href="{root}assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{root}assets/fonts/baskervville.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{root}{ASSETS["assets/site.css"]}">
+  <link rel="stylesheet" href="{root}{versioned("assets/site.css")}">
 {head_links}{redirect_head}{social}
 </head>
 <body id="top">
   <a class="skip" href="#main">{copy["skip"]}</a>
   <header class="site-header">
     <div class="bar wrap">
-      <a class="brand" href="{here}" aria-label="AlphaWink · {copy["nav"][0]}"{current.get("", "")}>
+      <a class="brand" href="{here}" aria-label="AlphaWink · {copy["nav"][""]}"{current.get("", "")}>
         {WORDMARK}
       </a>
-      <button class="menu-toggle" type="button" aria-controls="navigation" aria-label="{copy["nav_label"]}" aria-expanded="false" hidden>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-label="{copy["menu"]}" aria-expanded="false" hidden>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
           <path d="M2 8h20M2 16h20"/><path d="M4 4l16 16M4 20 20 4"/>
         </svg>
       </button>
       <nav id="navigation" aria-label="{copy["nav_label"]}">
 {nav_links}
+        <a class="contact" href="mailto:{CONTACT}">{copy["alpha"]["contact"]} <span aria-hidden="true">↗</span></a>
       </nav>
-      <a class="language" href="{other}" lang="{other_lang}" hreflang="{other_lang}">
-        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
-          <circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="3.7" ry="8.5"/><path d="M1.5 10h17"/>
-        </svg>{other_label}
-      </a>
-      <a class="contact" href="mailto:{CONTACT}">{copy["alpha"]["contact"]} <span aria-hidden="true">↗</span></a>
     </div>
   </header>
-  <main class="wrap" id="main">{body}
+  <main class="wrap" id="main" tabindex="-1">{body}
   </main>
   <footer class="wrap footer">
     <div class="footer-main">
@@ -1138,11 +1138,11 @@ def write_page(locale, path, name, description, body, *, redirect=None, title=No
       <p>{footer["copyright"]}</p>
       <nav class="footer-links" aria-label="{footer["links"]}">
 {legal_links}
-        <a href="{other}" lang="{other_lang}" hreflang="{other_lang}">{other_label}</a>
+        <a class="language" href="{other}" lang="{other_lang}" hreflang="{other_lang}">{icon("globe", 17)} {other_label}</a>
       </nav>
     </div>
   </footer>
-  <script src="{root}{ASSETS["assets/brand.js"]}" defer></script>
+  <script src="{root}{versioned("assets/brand.js")}" defer></script>
 </body>
 </html>
 """
@@ -1161,8 +1161,7 @@ def write_not_found():
     extra = (
         f'<p class="intro" lang="zh-Hans">{zh["intro"]}</p>'
         f'<p class="not-found-links"><a class="hero-link" href="/">{copy["home"]} <span aria-hidden="true">→</span></a>'
-        f'<a class="text-link" href="/products/">{copy["products"]} <span aria-hidden="true">→</span></a>'
-        f'<a class="text-link" href="/zh/" lang="zh-Hans" hreflang="zh-Hans">{zh["home"]} <span aria-hidden="true">→</span></a></p>'
+        f'<a class="text-link" href="/products/">{copy["products"]} <span aria-hidden="true">→</span></a></p>'
     )
     write_page("en", "404/", copy["title"], copy["intro"],
                page_intro(copy["title"], copy["intro"], extra=extra), indexed=False, not_found=True)
@@ -1218,15 +1217,16 @@ if __name__ == "__main__":
     reports = read_reports()
     market_notes = [note for note in notes if note["category"] != "data"]
     for locale in COPY:
-        for page in range(len(ROUTES)):
-            render(locale, page, notes, reports)
+        for path in ROUTES:
+            render(locale, path, notes, reports)
         redirect_engineering_page(locale)
         write_legal_pages(locale)
         archive = COPY[locale]["research"]
         write_page(locale, "research/", archive["archive"], archive["archive_intro"], research_archive(reports, market_notes, locale))
         for report in reports:
             fields = report[locale]
-            write_page(locale, report_path(report), fields["title"], fields["summary"], report_body(report, locale))
+            write_page(locale, report_path(report), fields["title"], fields["summary"],
+                       report_body(report, locale), report=report)
             if "redirect" in report:
                 previous = report["redirect"]
                 section = escape(previous["section"], quote=True)
