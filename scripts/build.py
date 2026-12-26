@@ -9,6 +9,9 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
+from engraving import engraving
+from examples import example
+
 ROOT = Path(__file__).resolve().parents[1]
 WORDMARK = (ROOT / "assets" / "brand.svg").read_text(encoding="utf-8").strip()
 REPORT_CONTENT = ROOT / "content" / "research"
@@ -21,14 +24,14 @@ NAV_ROUTES = ("products/", "research/", "about/")
 ENGINEERING_ROUTE = "engineering/"
 LEGAL_ROUTES = ("privacy", "terms")
 LEGAL_UPDATED = "2026-12-08"
-SITE_UPDATED = "2026-12-16"
+SITE_UPDATED = "2026-12-26"
 SECURITY_TXT_EXPIRES = "2027-12-01T00:00:00Z"
-OG_IMAGE = "assets/film/inside-alphawink.jpg"
+FILM_POSTER = "assets/film/inside-alphawink.jpg"
 LOGO = "apple-touch-icon.png"
-# Company profiles shown in the footer and listed as sameAs in structured data.
-# Add the LinkedIn company page here once it exists.
-ORG_PROFILES = (
-    ("GitHub", "https://github.com/AlephTX"),
+
+FOOTER_PROFILES = (
+    ("GitHub", GITHUB),
+    ("AlephTX", "https://github.com/AlephTX"),
 )
 ADDRESS = {
     "streetAddress": "Hong Kong Industrial Building, 444-452 Des Voeux Road West",
@@ -39,17 +42,17 @@ ADDRESS = {
 SITEMAP = {}
 PROJECTS = (
     ("aleph", "aleph-tx", "AlephTX", "https://github.com/AlephTX/aleph-tx",
-     "blob/main/docs/QUICKSTART.md", "commit/7d3e8e4e58b066eddd92a05bbd65b91ccab307cc", "tree/main/docs"),
+     "blob/main/docs/QUICKSTART.md", "commit/8d1c7e02965b8420fc2fbd907a33140b863d91da", "tree/main/docs"),
     ("oasis", "oasis-agent", "Oasis Agent", "https://github.com/vimday/oasis-agent",
-     "#quickstart", "commit/784d7b81343641407c232afe77556a3bc34a7109", "tree/main/docs"),
+     "#quickstart", "commit/ca7fa02a7df14fb34c4e698ccf239d6ef2219969", "tree/main/docs"),
     ("movie", "alpha-movie", "Alpha Movie", "https://github.com/vimday/alpha-movie",
      "#跑通一部-12-秒短片的计划", "commit/32f2abdf222afcccf0bcd036f1f90ee4c5b23c26", "tree/main/docs"),
 )
 # Repository facts shown on Products. Refresh with `git rev-list --count origin/main`.
-REPO_FACTS_AS_OF = "2026-12-16"
+REPO_FACTS_AS_OF = "2026-12-26"
 REPO_FACTS = {
-    "aleph": {"commits": "770+", "since": "2026-02", "languages": "Rust · Go · Python", "license": "MIT"},
-    "oasis": {"commits": "460+", "since": "2026-09", "languages": "Python · Solidity · Rust", "license": None},
+    "aleph": {"commits": "837", "since": "2026-02", "languages": "Rust · Go · Python", "license": "MIT"},
+    "oasis": {"commits": "539", "since": "2026-09", "languages": "Python · Solidity · Rust", "license": None},
     "movie": {"commits": None, "since": "2026-12", "languages": "Python · JavaScript", "license": "MIT"},
 }
 
@@ -79,8 +82,8 @@ COPY = {
             "terms": ("Terms of Service", "The terms for using AlphaWink’s website, research and project materials."),
         },
         "research": {
-            "archive": "Research archive",
-            "archive_intro": "Investigations into trading, market structure and risk.",
+            "archive": "Research",
+            "archive_intro": "I follow the order book, transaction receipts and contract code to reconstruct what happened in a market.",
             "back": "All research",
             "read": "Read the report",
             "updated": "Updated",
@@ -88,10 +91,13 @@ COPY = {
             "moved": "This report is now part of the full investigation.",
         },
         "alpha": {
-            "title_tag": "AlphaWink · Software for trading and film",
-            "title": "Software for trading<br>and filmmaking.",
-            "lead": "AlphaWink builds tools to replay markets, check on-chain risk and review films frame by frame.",
-            "intro": "Explore AlephTX for market replay, Oasis Agent for on-chain research and risk checks, and Alpha Movie for short film production.",
+            "title_tag": "AlphaWink · Trading systems and filmmaking tools by Neo",
+            "title": "Markets &amp;<br>moving images.",
+            "lead": "I’m Neo, founder of AlphaWink in Hong Kong. I build software for trading, on-chain research and filmmaking.",
+            "intro": "Explore Neo’s work at AlphaWink, from replaying market data and researching on-chain trades to making short films with Alpha Movie.",
+            "explore": "Explore products",
+            "profile": "About me",
+            "film_title": "Inside AlphaWink",
             "film": {
                 "name": "Inside AlphaWink",
                 "watch": "Watch Inside AlphaWink with sound",
@@ -107,7 +113,7 @@ COPY = {
                 ),
             },
             "browse": "All products",
-            "contact": "Contact us",
+            "contact": "Get in touch",
             "featured": "Selected research",
             "method": "From market data to execution",
             "steps": (
@@ -123,15 +129,17 @@ COPY = {
             "risk": "What to watch",
         },
         "products": {
-            "title": "Our products",
-            "intro": "We use AlephTX and Oasis Agent to research and trade on-chain markets. We made our homepage film with Alpha Movie. All three projects are on GitHub.",
+            "title": "Products",
+            "intro": "Replay a trade, compare a route or follow a shot through the edit. Each example below comes from a public repository.",
             "source": "View on GitHub",
             "start": "Quickstart",
-            "changes": "Recent work",
+            "changes": "Engineering notes",
+            "progress": "In development",
             "commit": "View change",
+            "release": "First public release",
             "facts_label": "Repository",
             "facts": ("Commits", "Since", "Languages", "License"),
-            "docs": "Technical documentation",
+            "docs": "Documentation",
             "roadmap": "Trading roadmap",
             "directions": (
                 ("Now · Self-hosted", "AlephTX is MIT-licensed and Oasis Agent’s source is public on GitHub. Traders deploy them on their own servers and keep their own keys and funds."),
@@ -139,65 +147,62 @@ COPY = {
                 ("Infrastructure", "We are moving capture and execution to cloud regions in Tokyo, close to venue servers. Event archives go to object storage, and replay runs on parallel compute workers."),
             ),
             "access_title": "Work with AlphaWink",
-            "access_intro": "Running AlephTX or Oasis Agent yourself, or interested in the hosted version? Tell us which venues and data sources you need.",
-            "access": "Contact the team",
+            "access_intro": "Tell me what you’re trying to replay, which chain you work on or where your film workflow slows down.",
+            "access": "Email Neo",
             "aleph": {
-                "short": "Replay order books and trades in the order they reached your strategy.",
-                "topic": "Perpetual futures",
-                "summary": "Market data capture, causal replay and supervised execution for perpetual futures venues, written in Rust and Go.",
+                "short": "Test two exit rules against the same market and compare fills, costs and exposure.",
+                "topic": "Market replay",
+                "summary": "Record market data, test execution and supervise orders on perpetual futures venues.",
                 "architecture": {
-                    "title": "Replay what the strategy could know",
-                    "summary": "An analysis query wants a convenient view of market events. A simulation needs the order and timing in which each input became available, gaps included. AlephTX keeps a separate representation for each job.",
-                    "detail": "The live path connects a Go WebSocket feeder to the Rust engine over versioned shared memory. A separate capture path records when each event arrived, seals raw files with SHA-256 manifests and produces Parquet partitions for queries and arrival-ordered tapes for replay.",
+                    "title": "One market, two exits",
+                    "summary": "AlephTX feeds the same events to two simulated portfolios. One waits for a passive fill. The other can exit immediately at an available price.",
+                    "detail": "In this synthetic test, change where the passive order joins the queue. The wait covers the whole replay and is separate from the strategy’s computation time.",
                     "steps": ("Go WebSocket feeder", "Versioned shared memory", "Rust strategy engine"),
                     "flow": "Live data path",
                     "links": (
-                        ("IPC protocol", "https://github.com/AlephTX/aleph-tx/blob/main/docs/DUAL_TRACK_IPC.md"),
-                        ("Data and replay design", "https://github.com/AlephTX/aleph-tx/blob/main/docs/QUANT_DATA_LAKEHOUSE.md"),
+                        ("Replay design", "https://github.com/AlephTX/aleph-tx/blob/main/docs/PAIR_BASIS_REPLAY.md"),
+                        ("Reconciliation", "https://github.com/AlephTX/aleph-tx/blob/main/docs/PAIR_BASIS_OFFLINE_EVIDENCE.md"),
                     ),
                 },
-                "status": "MIT licensed",
                 "capabilities": (
                     ("Record", "Capture depth, public trades and funding from Lighter, Hyperliquid, Arcus, Extended and other perpetuals venues on Tokyo hosts. Each sealed archive is read back and verified before the local copy is removed."),
                     ("Replay", "Admit events at the time they became available, advance passive queues with public trade prints and attribute fees, funding and post-fill markouts."),
                     ("Execute with supervision", "Orders pass a risk check and are journaled before dispatch. Exposure stays reserved until the venue confirms a terminal state."),
                 ),
-                "scope": "Supervised live mode covers Lighter market making with Hyperliquid hedges. Strategies are judged on continuous 10-hour windows, with parameters frozen before the sealed evaluation.",
-                "recent": "Execution now runs WebSocket-first on Lighter and Hyperliquid, with a REST fallback, request-rate breakers and reconciliation for orders whose outcome is uncertain.",
+                "scope": "The example tests the simulator with synthetic orders. It does not predict live fills.",
+                "recent": "Offline replay now compares exit rules while keeping separate balances, inventory and order histories. A reconciliation tool checks fees and funding in each venue’s settlement currency.",
             },
             "oasis": {
-                "short": "Trace a trading decision to the block behind it and check risk before execution.",
-                "topic": "On-chain evidence and risk",
-                "summary": "On-chain research and execution with block-pinned evidence, deterministic replay and risk limits enforced outside the strategy.",
+                "short": "Compare routes across liquidity pools at the same block, including gas and protocol fees.",
+                "topic": "On-chain routing",
+                "summary": "Reconstruct a trade at a specific block and check costs and risk before signing.",
                 "architecture": {
-                    "title": "Make replay safe to retry",
-                    "summary": "A worker can die after claiming a job. A chain reorganization can invalidate its inputs. The replay scheduler needs recovery from both while keeping stale results out of the evidence record.",
-                    "detail": "Oasis Agent commits replay jobs and coverage state together in SQLite. Workers retry under fenced leases. Completion is idempotent, and chain reorganizations invalidate affected work. Retained provider payloads tie each replay to its original inputs.",
+                    "title": "When does a fee change the route?",
+                    "summary": "Oasis Agent compared single-pool and split trades for 1,581 historical rETH redemptions. The experiment used a single liquidity snapshot and ran twice, with and without the 0.1% Uniswap v4 protocol fee.",
+                    "detail": "Choose a measure to see how often the fee affected the simulated outcome.",
                     "steps": ("Block-pinned inputs", "SQLite replay queue", "Evidence report"),
                     "flow": "Replay data path",
                     "links": (
-                        ("Queue and recovery design", "https://github.com/vimday/oasis-agent/blob/main/docs/verification/CYCLE_OUTBOX_20261114.md"),
-                        ("Feature pipeline", "https://github.com/vimday/oasis-agent/blob/main/docs/architecture/LP_MARKET_FEATURE_PIPELINE.md"),
+                        ("Routing engine", "https://github.com/vimday/oasis-agent/blob/main/crates/oasis-core/src/cl_multitick.rs"),
+                        ("Replay code", "https://github.com/vimday/oasis-agent/blob/main/src/oasis_agent/fastpath/reth_split_backtest.py"),
                     ),
                 },
-                "status": "Public repository",
                 "capabilities": (
                     ("Reconstruct evidence", "Retain each provider response and replay from pinned chain state, including the exact pre-transaction state when it is available."),
                     ("Measure before trading", "On Base, BSC, Ethereum and Robinhood Chain, measure route depth and gas in read-only shadow runs, and inclusion latency from a Tokyo host."),
                     ("Gate execution", "Live canaries need explicit authorization and run within configured bounds. Journals keep receipts, recovery records and the STOP state."),
                 ),
-                "scope": "The quickstart runs an offline benchmark. Live runs, such as the bounded Base liquidity canary, need fresh evidence and operator approval. The capability index links each result to the evidence and conditions behind it.",
-                "recent": "Recent work measured transaction inclusion latency on four chains from Tokyo and added Aerodrome concentrated-liquidity pools to Base route discovery.",
+                "scope": "The public quickstart runs offline. Live execution requires separate authorization and risk checks.",
+                "recent": "The Rust router walks across liquidity ranges and accounts for the gas used by each route. A Python reference checks its calculations.",
             },
             "movie": {
-                "short": "Plan a short film shot by shot, review the cut and compare different openings.",
-                "topic": "Short film production",
-                "status": "MIT licensed",
-                "summary": "Open-source tools for making AI short films, from the first storyboard to a frame-by-frame review of the final cut.",
+                "short": "Plan the shots, reuse takes and review the cut one frame at a time.",
+                "topic": "Film production",
+                "summary": "Turn a script into a production plan, then review each frame and compare different openings.",
                 "architecture": {
-                    "title": "One storyboard for the whole film",
-                    "summary": "Two shots can share one take. A single shot can combine generated footage, recorded dialogue and a locally drawn screen. Alpha Movie keeps the edit and the list of material to produce in one JSON file.",
-                    "detail": "We made Inside AlphaWink from one edit. The widescreen and mobile versions share the same cut points, with the type and framing composed separately for each screen.",
+                    "title": "Six shots from three takes",
+                    "summary": "An elevator opens on the seventeenth floor. No one is waiting. In this 12-second storyboard, the courier’s gesture spans two shots and the same floor indicator appears twice.",
+                    "detail": "Select a shot to see where its footage comes from. The edit runs to 288 frames.",
                     "steps": ("Storyboard", "Production plan", "Frame review"),
                     "flow": "From script to cut",
                     "links": (
@@ -211,18 +216,17 @@ COPY = {
                     ("Review", "Step through an offline copy of the film one frame at a time. Mark a change against the exact shot and version."),
                     ("Compare", "Cut several openings against the same soundtrack, collect blind feedback and compare audience retention."),
                 ),
-                "scope": "The Python tools run locally. The sample storyboard needs no account or API key. Generating footage with an external service is optional and can incur charges.",
-                "recent": "The first public release includes a 12-second example, a planner, an offline review page and tools for testing openings. We’re working toward a single workflow that also assembles the rough cut, mixes sound and exports different formats.",
+                "scope": "The public planner runs locally without an account or API key. External generation services may charge for footage.",
+                "recent": "I’m working on a local production queue and automatic portrait reframing that follows the subject and resets at each cut. Both are in the studio build only.",
             },
         },
         "about": {
             "title": "About AlphaWink",
-            "intro": "We are a self-funded software company in Hong Kong. We build tools for on-chain trading, market research and short film production.",
-            "company_title": "What we do",
+            "intro": "I’m Neo, the engineer behind AlphaWink, a self-funded software company in Hong Kong.",
+            "company_title": "Why these tools?",
             "company": (
-                "We build software that captures order books, trades and chain state from decentralized markets, archives that data with verifiable hashes and replays it in the order it arrived. Traders use the replays to research liquidity and test execution before they risk capital.",
-                "Our source code is public on GitHub. Traders deploy our products on their own infrastructure, with their own keys and funds. We run the same software in supervised live trading on our own accounts. Once the strategies hold up in live trading, we plan a hosted version for individual traders.",
-                "We also build Alpha Movie, an open-source toolkit for planning and reviewing short films. We used it to make the film on our homepage.",
+                "I want to be able to stop a system at a particular instant and see what led to the result. For a trading strategy that means knowing which prices had arrived before an order went out. For a film it means tracing a frame back to a shot and a take.",
+                "I built AlephTX to replay market events, Oasis Agent to inspect the costs of on-chain trades and Alpha Movie to plan and review short films. The film on the homepage was made with Alpha Movie.",
             ),
             "facts": (
                 ("Company", "AlphaWink"),
@@ -232,10 +236,10 @@ COPY = {
                 ("Contact", CONTACT),
             ),
             "facts_label": "Company facts",
-            "founder": "Founder · Neo",
-            "founder_intro": "I lead engineering at AlphaWink. Before AlphaWink, I built embodied AI data platforms and AI infrastructure, including workflows that turn multimodal robot data into datasets teams can validate and reuse.",
+            "founder": "My background",
+            "founder_intro": "Before founding AlphaWink, I built data platforms for robotics. A camera frame and a sensor reading can each look right on their own and still be out of sync. That experience shapes how I build trading systems and film tools today.",
             "scope": "AlphaWink builds trading software and publishes technical research. AlphaWink does not operate an exchange, hold customer assets, manage funds on behalf of others or provide investment advice.",
-            "contact": "Contact AlphaWink",
+            "contact": "Email Neo",
             "github": "GitHub profile",
             "work_areas": (
                 ("Data platforms",
@@ -285,8 +289,8 @@ COPY = {
             "terms": ("服务条款", "适用于 AlphaWink 网站、研究与项目资料的使用条款。"),
         },
         "research": {
-            "archive": "研究归档",
-            "archive_intro": "关于交易、市场结构和风险的深度研究。",
+            "archive": "研究",
+            "archive_intro": "我从订单簿、交易回执和合约代码入手，还原一笔交易或一次市场事件的来龙去脉。",
             "back": "全部研究",
             "read": "阅读全文",
             "updated": "更新于",
@@ -294,10 +298,13 @@ COPY = {
             "moved": "这篇报告已并入完整研究。",
         },
         "alpha": {
-            "title_tag": "AlphaWink · 交易与短片制作工具",
-            "title": "交易软件与<br>短片创作工具。",
-            "lead": "用 AlphaWink 回放市场行情，核查链上风险，逐帧审看短片。",
-            "intro": "用 AlephTX 回放行情，借助 Oasis Agent 追溯链上证据、检查交易风险，用 Alpha Movie 制作短片。",
+            "title_tag": "AlphaWink · Neo 的交易系统与短片制作工具",
+            "title": "市场与影像",
+            "lead": "我是 Neo，AlphaWink 创始人。我在香港开发交易系统、链上研究工具和短片制作软件。",
+            "intro": "了解 Neo 在 AlphaWink 开发的三个项目。用 AlephTX 回放行情，用 Oasis Agent 研究链上交易，用 Alpha Movie 制作短片。",
+            "explore": "浏览产品",
+            "profile": "关于我",
+            "film_title": "走进 AlphaWink",
             "film": {
                 "name": "Inside AlphaWink",
                 "watch": "观看英文原声版《走进 AlphaWink》",
@@ -313,7 +320,7 @@ COPY = {
                 ),
             },
             "browse": "全部产品",
-            "contact": "联系我们",
+            "contact": "联系我",
             "featured": "研究选读",
             "method": "从行情数据到执行",
             "steps": (
@@ -329,12 +336,14 @@ COPY = {
             "risk": "需要留意",
         },
         "products": {
-            "title": "我们的产品",
-            "intro": "我们用 AlephTX 和 Oasis Agent 研究链上市场、执行交易，也用 Alpha Movie 制作了首页短片。三个项目的源代码都在 GitHub 公开。",
+            "title": "产品",
+            "intro": "回放交易、比较链上路径，或逐镜查看一支短片的剪辑。下面的三个例子都取自公开仓库。",
             "source": "GitHub 源码",
             "start": "快速开始",
-            "changes": "近期更新",
+            "changes": "工程细节",
+            "progress": "开发中",
             "commit": "查看提交",
+            "release": "首个公开版本",
             "facts_label": "代码仓库",
             "facts": ("提交", "始于", "语言", "许可"),
             "docs": "技术文档",
@@ -345,65 +354,62 @@ COPY = {
                 ("基础设施", "行情采集与执行将迁到东京的云区域，靠近交易平台的服务器。事件归档存入对象存储，回放在并行计算节点上运行。"),
             ),
             "access_title": "与 AlphaWink 联系",
-            "access_intro": "如果你在自己部署 AlephTX 或 Oasis Agent，或对托管版本感兴趣，欢迎告诉我们你需要哪些交易平台和数据源。",
-            "access": "联系团队",
+            "access_intro": "欢迎来信聊聊你想回放的行情、正在研究的链，或制作短片时最耗时的环节。",
+            "access": "给 Neo 写信",
             "aleph": {
-                "short": "按行情到达策略的先后顺序，回放订单簿和成交记录。",
-                "topic": "永续合约",
-                "summary": "面向永续合约平台的行情采集、因果回放与受监督执行，核心由 Rust 和 Go 实现。",
+                "short": "用同一段行情对照两种退出方式，比较成交、成本和风险敞口。",
+                "topic": "行情回放",
+                "summary": "采集永续合约行情，回放交易过程，并在人工监督下执行订单。",
                 "architecture": {
-                    "title": "只回放策略当时能看到的数据",
-                    "summary": "分析查询需要易用的数据视图，模拟则要还原每条输入对策略可见的时点和顺序，采集缺口也要保留。AlephTX 为两种用途各保留一份数据表示。",
-                    "detail": "实时链路中，Go 行情进程通过版本化共享内存向 Rust 引擎供数。独立的采集链路记录每个事件的到达时间，用 SHA-256 清单封存原始文件，再分别生成供查询的 Parquet 分区和按到达顺序排列的回放文件。",
+                    "title": "一段行情，两种退出方式",
+                    "summary": "AlephTX 把同一段行情交给两个模拟组合。一个挂单等待成交，另一个可以按当时的可成交价立即退出。",
+                    "detail": "在这组合成行情中，试着改变挂单的排队位置。下方显示整个回放期间的累计等待时间，与策略本身的计算耗时分开统计。",
                     "steps": ("Go WebSocket 行情进程", "版本化共享内存", "Rust 策略引擎"),
                     "flow": "实时数据链路",
                     "links": (
-                        ("进程间通信协议", "https://github.com/AlephTX/aleph-tx/blob/main/docs/DUAL_TRACK_IPC.md"),
-                        ("数据与回放设计", "https://github.com/AlephTX/aleph-tx/blob/main/docs/QUANT_DATA_LAKEHOUSE.md"),
+                        ("回放设计", "https://github.com/AlephTX/aleph-tx/blob/main/docs/PAIR_BASIS_REPLAY.md"),
+                        ("离线对账", "https://github.com/AlephTX/aleph-tx/blob/main/docs/PAIR_BASIS_OFFLINE_EVIDENCE.md"),
                     ),
                 },
-                "status": "MIT 许可",
                 "capabilities": (
                     ("采集", "在东京主机上采集 Lighter、Hyperliquid、Arcus、Extended 等永续平台的盘口深度、公开成交与资金费率。每份封存归档都先回读校验，再删除本地副本。"),
                     ("回放", "按事件实际可用的时间放行，用公开成交推进被动挂单队列，再核算手续费、资金费与成交后的价格偏移。"),
                     ("受监督执行", "订单在发出前先通过风控检查并写入日志。直到交易平台确认终态，相应敞口才会释放。"),
                 ),
-                "scope": "受监督实盘模式覆盖 Lighter 做市与 Hyperliquid 对冲。策略按连续 10 小时窗口评估，封存评估前先冻结参数。",
-                "recent": "Lighter 与 Hyperliquid 的执行改为优先走 WebSocket，保留 REST 兜底，并加入请求频率熔断，以及对结果不确定订单的对账。",
+                "scope": "示例用合成订单检验模拟器，实际成交情况取决于市场。",
+                "recent": "离线回放现在能对照两种退出规则，各自跟踪资金、持仓与订单。对账工具还会按各平台的结算币种核对手续费和资金费。",
             },
             "oasis": {
-                "short": "回到决策依据的链上区块，核对证据，在执行前检查风险。",
-                "topic": "链上证据与风控",
-                "summary": "链上研究与执行：固定区块的证据、可复现的回放，以及在策略之外独立执行的风控限制。",
+                "short": "固定区块，计入协议费和 Gas，比较不同流动性池的交易路径。",
+                "topic": "链上路由",
+                "summary": "还原指定区块的交易环境，在签名前核对执行成本和风险。",
                 "architecture": {
-                    "title": "让回放在失败后安全重试",
-                    "summary": "工作进程可能在领取任务后退出，链重组也可能让输入失效。回放调度既要能恢复任务，也要防止过期结果被写入证据记录。",
-                    "detail": "Oasis Agent 在同一个 SQLite 事务中提交回放任务和覆盖状态。工作进程通过带校验的租约重试，重复完成操作保持幂等，遇到链重组则使受影响的任务失效。每次回放都能追溯到留存的原始数据响应。",
+                    "title": "一笔费用会改变多少次路由？",
+                    "summary": "Oasis Agent 用 1,581 笔历史 rETH 赎回，对比单池成交和跨池拆单。两次回放使用同一份流动性快照，一次计入 Uniswap v4 的 0.1% 协议费，另一次忽略这笔费用。",
+                    "detail": "切换下方指标，看看这笔费用影响了多少次模拟结果。",
                     "steps": ("固定区块的输入", "SQLite 回放队列", "证据报告"),
                     "flow": "回放数据链路",
                     "links": (
-                        ("队列与恢复设计", "https://github.com/vimday/oasis-agent/blob/main/docs/verification/CYCLE_OUTBOX_20261114.md"),
-                        ("特征数据管线", "https://github.com/vimday/oasis-agent/blob/main/docs/architecture/LP_MARKET_FEATURE_PIPELINE.md"),
+                        ("路由实现", "https://github.com/vimday/oasis-agent/blob/main/crates/oasis-core/src/cl_multitick.rs"),
+                        ("回放代码", "https://github.com/vimday/oasis-agent/blob/main/src/oasis_agent/fastpath/reth_split_backtest.py"),
                     ),
                 },
-                "status": "公开仓库",
                 "capabilities": (
                     ("还原证据", "保留每个数据源的原始响应，按固定的链上状态回放。有条件时精确恢复交易前状态。"),
                     ("先测量再交易", "在 Base、BSC、Ethereum 和 Robinhood Chain 上，以只读影子运行测量路由深度与 gas，并从东京主机实测进块时延。"),
                     ("审核后执行", "小范围实盘验证需要明确授权，并在配置的限制内运行。日志保留回执、恢复记录和停止状态。"),
                 ),
-                "scope": "快速开始可以离线运行基准案例。实盘运行（例如有边界的 Base 流动性验证）需要当期证据与操作者批准。能力索引列出每项结论对应的证据和条件。",
-                "recent": "近期从东京实测了四条链的交易进块时延，并把 Aerodrome 集中流动性池加入 Base 的路由发现。",
+                "scope": "公开示例在本地离线运行。实盘执行需要单独授权并通过风险检查。",
+                "recent": "Rust 路由器逐段计算不同价格区间内的流动性，计入各条路径的 Gas 开销，再用 Python 参考实现核对计算结果。",
             },
             "movie": {
-                "short": "把剧本拆成分镜，逐帧审片，再请观众盲看几个不同的开场。",
+                "short": "从分镜安排拍摄和素材复用，再逐帧审看剪辑。",
                 "topic": "短片制作",
-                "status": "MIT 开源",
-                "summary": "面向 AI 短片的开源制作工具。从剧本、分镜、取材计划到逐帧审片，整部片子共用一条时间轴。",
+                "summary": "从剧本制定拍摄计划，逐帧审片，再让观众盲测不同的开场。",
                 "architecture": {
-                    "title": "一份分镜，贯穿整部短片",
-                    "summary": "两个镜头可以共用一条素材，一个镜头也可以由生成画面、单独录制的对白和本地绘制的屏幕组成。Alpha Movie 用一份 JSON 分镜记录剪辑顺序和每个镜头需要的素材。",
-                    "detail": "首页的英文短片《走进 AlphaWink》共用一条剪辑时间轴。宽银幕版和手机竖版的剪辑点相同，画面构图和文字排版则分别设计。",
+                    "title": "三条素材，剪出六个镜头",
+                    "summary": "电梯停在十七楼，门外空无一人。在这份 12 秒的分镜里，快递员的一个动作剪成了两镜，楼层显示窗也出现了两次。",
+                    "detail": "点选镜号，查看这 288 帧画面各自用了哪条素材。",
                     "steps": ("剧本分镜", "取材计划", "逐帧审片"),
                     "flow": "短片制作流程",
                     "links": (
@@ -417,18 +423,17 @@ COPY = {
                     ("逐帧审片", "用离线审片页逐帧查看成片，批注会指向具体的镜头和版本。"),
                     ("比较开场", "沿用同一条音轨试剪不同开场，收集匿名反馈，比较观众留存。"),
                 ),
-                "scope": "Python 工具在本地运行。示例分镜无需账号或密钥就能跑通。创作者可以自行选择外部生成服务，使用这些服务可能产生费用。",
-                "recent": "首个公开版本包含 12 秒短片示例、取材规划、离线审片和开场盲测工具。接下来，我们计划把自动粗剪、混音和多画幅导出也接到这条时间轴上。",
+                "scope": "公开版在本地即可运行示例，无需账号和密钥。使用外部生成服务可能产生费用。",
+                "recent": "我正在开发本地制作队列和竖版自动重构图。取景窗口会跟随主体，在切镜时重新定位。这两项功能目前只在工作室开发版中提供。",
             },
         },
         "about": {
             "title": "关于 AlphaWink",
-            "intro": "AlphaWink 是一家由创始团队自筹资金运营的香港软件公司。我们为链上交易、市场研究和短片制作开发工具。",
-            "company_title": "我们做什么",
+            "intro": "我是 Neo，工程师，也是 AlphaWink 的创始人。AlphaWink 是一家在香港自筹资金运营的软件公司。",
+            "company_title": "为什么做这些工具",
             "company": (
-                "我们开发的软件从去中心化市场采集订单簿、成交和链上状态，用可校验的哈希归档，再按数据实际到达的顺序回放。交易者用这些回放研究流动性，在投入资金前检验执行方案。",
-                "我们的源代码在 GitHub 公开。交易者把产品部署在自己的基础设施上，使用自己的密钥和资金。我们也用自有账户在监督下实盘运行同一套软件。策略经过实盘检验后，我们计划推出面向个人交易者的托管版本。",
-                "我们还开发了开源短片制作工具 Alpha Movie，供创作者规划分镜、逐帧审片。首页的介绍短片就是用它制作的。",
+                "我喜欢把一个过程停在某个瞬间，弄清楚结果是怎么来的。回放一笔交易，要知道发单前究竟收到了哪些价格。审看一支短片，要能从一帧画面找到对应的分镜和原始素材。",
+                "我做了 AlephTX 回放市场事件，用 Oasis Agent 拆解链上交易的成本，也开发了 Alpha Movie 来规划和审看短片。首页的影片就是用它制作的。",
             ),
             "facts": (
                 ("公司", "AlphaWink"),
@@ -438,10 +443,10 @@ COPY = {
                 ("联系", CONTACT),
             ),
             "facts_label": "公司信息",
-            "founder": "创始人 · Neo",
-            "founder_intro": "我负责 AlphaWink 的工程。此前，我搭建过具身智能数据平台与 AI 基础设施，包括将多模态机器人数据处理成可校验、可复用的数据集。",
+            "founder": "我的经历",
+            "founder_intro": "创办 AlphaWink 之前，我做过机器人数据平台。相机画面和传感器读数单独看都没问题，放在同一条时间轴上却可能错位。这段经历一直影响着我今天设计交易系统和短片工具的方式。",
             "scope": "AlphaWink 开发交易软件并发布技术研究。AlphaWink 不运营交易所，不托管客户资产，不提供代客资金管理，也不提供投资建议。",
-            "contact": "联系 AlphaWink",
+            "contact": "给 Neo 写信",
             "github": "GitHub 主页",
             "work_areas": (
                 ("数据平台",
@@ -547,6 +552,7 @@ def icon(name, size=20):
         "pause": '<path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" stroke="none"/>',
         "arrow": '<path d="M3 12h17m-7-7 7 7-7 7"/>',
         "globe": '<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/>',
+        "down": '<path d="M12 4v16m-7-7 7 7 7-7"/>',
         "up": '<path d="M12 20V4m-7 7 7-7 7 7"/>',
     }
     return (f'<svg class="i-{name}" width="{size}" height="{size}" viewBox="0 0 24 24" '
@@ -578,7 +584,11 @@ def film_figure(locale, root, here):
           </button>
         </div>
         <figcaption>
-          <a href="{here}products/#alpha-movie">{film["credit"]}</a>
+          <a href="{here}products/#alpha-movie">
+            <strong>{COPY[locale]["alpha"]["film_title"]}</strong>
+            <span class="duration">00:30</span>
+            <span class="credit">{film["credit"]} ↗</span>
+          </a>
           <details>
             <summary>{film["transcript"]}</summary>
             <div id="film-copy">{transcript}<a href="{wide}">{film["watch"]} ↗</a></div>
@@ -598,6 +608,7 @@ def home_products(locale, root, here):
     cards = "".join(f"""
         <a href="{here}products/#{slug}">
           <div class="plate">{product_plate(root, slug)}</div>
+          <span class="product-topic">{copy["products"][key]["topic"]}</span>
           <h3>{name} {icon("arrow", 25)}</h3>
           <p>{copy["products"][key]["short"]}</p>
         </a>""" for key, slug, name, *_ in PROJECTS)
@@ -623,12 +634,23 @@ def home(locale, root, here, notes, reports):
           <div class="cover"><img src="{root}{report_cover(report)}" alt="" width="880" height="580" loading="lazy"></div>
           {report_meta(report, locale)}
           <h3>{escape(report[locale]["title"])}</h3>
-        </a>""" for report in selection[:3])
+          {f'<p>{escape(report[locale]["summary"])}</p>' if report is selection[0] else ""}
+        </a>""" for report in selection[:4])
     note_ids = " ".join(note["id"] for note in notes)
     return f"""
     <section class="home-hero" aria-labelledby="title">
       <div class="home-intro">
-        <h1 id="title">{copy["title"]}</h1> <p>{copy["lead"]}</p>
+        <div class="hero-copy">
+          <h1 id="title">{copy["title"]}</h1>
+          <p>{copy["lead"]}</p>
+          <div class="hero-actions">
+            <a href="#products-title">{copy["explore"]} {icon("down", 18)}</a>
+            <a href="{here}about/">{copy["profile"]} {icon("arrow", 18)}</a>
+          </div>
+        </div>
+        <div class="engraving" aria-hidden="true">
+          <img src="{root}{versioned("assets/wink.svg")}" alt="" width="620" height="455" fetchpriority="high">
+        </div>
       </div>{film_figure(locale, root, here)}
     </section>{home_products(locale, root, here)}
     <section class="section home-feature" id="reports" aria-labelledby="reports-title">
@@ -654,7 +676,7 @@ def research_archive(reports, notes, locale):
       </article>""" for report in reports)
     notes_copy = COPY[locale]["alpha"]
     notes_link = f'<a class="text-link" href="#feed">{notes_copy["feed"]} <span aria-hidden="true">↓</span></a>' if notes else ""
-    intro = page_intro(copy["archive"], copy["archive_intro"], extra=notes_link)
+    intro = page_intro(copy["archive"], copy["archive_intro"], extra=notes_link, masthead=True)
     return intro + f'<div class="research-archive">{entries}</div>' + research_notes(locale, root, notes, notes_copy)
 
 
@@ -750,8 +772,10 @@ def page_intro(title, intro, eyebrow="", extra="", *, masthead=False):
     <section class="{classes}" aria-labelledby="title">
       {label}
       <h1 id="title">{title}</h1>
-      <p class="intro">{intro}</p>
-      {extra}
+      <div class="intro-copy">
+        <p class="intro">{intro}</p>
+        {extra}
+      </div>
     </section>"""
 
 
@@ -766,6 +790,8 @@ def products(locale, root):
     for key, slug, name, repo, start, recent, docs in PROJECTS:
         fields = copy[key]
         architecture = fields["architecture"]
+        if key == "aleph" and locale == "en":
+            start = "#validate-locally"
         quickstart = repo + start if start.startswith("#") else f"{repo}/{start}"
         stages = "".join(f"<li>{stage}</li>" for stage in architecture["steps"])
         design_links = "\n".join(
@@ -786,38 +812,42 @@ def products(locale, root):
         cards.append(f"""
       <article class="product" id="{slug}" aria-labelledby="{slug}-title">
         <header class="product-heading">
+          <span class="product-topic">{fields["topic"]}</span>
           <h2 id="{slug}-title">{name}</h2>
           {product_plate(root, slug)}
           <p>{escape(fields["summary"])}</p>
-          <dl class="repo-facts" aria-label="{copy["facts_label"]} · {name} · {REPO_FACTS_AS_OF}">{facts}</dl>
           <div class="product-actions">
             <a class="product-source" href="{repo}" aria-label="{copy["source"]} · {name}">{copy["source"]} <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="{quickstart}">{copy["start"]}</a>
           </div>
-          <figure class="case-flow">
-            <figcaption>{architecture["flow"]}</figcaption>
-            <ol role="list">{stages}</ol>
-          </figure>
         </header>
         <div class="product-content">
           <section class="case-copy" aria-labelledby="{slug}-design">
             <h3 id="{slug}-design">{architecture["title"]}</h3>
-            <p>{architecture["summary"]}</p>
-            <p>{architecture["detail"]}</p>
+            <p>{escape(architecture["summary"])}</p>
+            <p>{escape(architecture["detail"])}</p>
+            {example(key, locale)}
+          </section>
+          <details class="engineering">
+            <summary>{copy["changes"]}</summary>
+            <div class="product-update">
+              {f'<h4>{copy["progress"]}</h4>' if key == 'movie' else ''}
+              <p>{escape(fields["recent"])}</p>
+            </div>
+            <figure class="case-flow">
+              <figcaption>{architecture["flow"]}</figcaption>
+              <ol role="list">{stages}</ol>
+            </figure>
+            <dl class="product-capabilities">{capabilities}</dl>
+            <p class="product-scope">{escape(fields["scope"])}</p>
             <div class="product-docs">
 {design_links}
-            </div>
-          </section>
-          <dl class="product-capabilities">{capabilities}</dl>
-          <p class="product-scope">{escape(fields["scope"])}</p>
-          <div class="product-update">
-            <h3>{copy["changes"]}</h3>
-            <p>{escape(fields["recent"])}</p>
-            <div class="product-docs">
-              <a class="text-link" href="{repo}/{recent}">{copy["commit"]} <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="{repo}/{recent}">{copy["release" if key == "movie" else "commit"]} <span aria-hidden="true">↗</span></a>
               <a class="text-link" href="{repo}/{docs}">{copy["docs"]} <span aria-hidden="true">↗</span></a>
             </div>
-          </div>
+            <div class="repo-date">{copy["facts_label"]} · <time datetime="{REPO_FACTS_AS_OF}">{REPO_FACTS_AS_OF}</time></div>
+            <dl class="repo-facts">{facts}</dl>
+          </details>
         </div>
       </article>""")
     names = "".join(f'<a class="text-link" href="#{slug}">{name} <span aria-hidden="true">↓</span></a>'
@@ -825,7 +855,7 @@ def products(locale, root):
     directions = "\n".join(
         f"      <div><h3>{title}</h3><p>{detail}</p></div>" for title, detail in copy["directions"]
     )
-    return page_intro(copy["title"], copy["intro"]) + f"""
+    return page_intro(copy["title"], copy["intro"], masthead=True) + f"""
     <div class="product-jump">{names}</div>
     <div class="product-list">{"".join(cards)}
     </div>
@@ -873,8 +903,9 @@ def about(locale, here, notes):
         f"<div><dt>{label}</dt><dd>{fact_value(value)}</dd></div>" for label, value in copy["facts"]
     )
     base = "../../" if locale == "zh" else "../"
-    return page_intro(copy["title"], copy["intro"], extra=contact) + f"""
-    <img class="company-photo" src="{base}assets/film/harbour.webp" width="1376" height="768" alt="">
+    links = f'<div class="profile-links">{contact}<a class="text-link" href="{GITHUB}">{copy["github"]} <span aria-hidden="true">↗</span></a></div>'
+    return page_intro(copy["title"], copy["intro"], extra=links, masthead=True) + f"""
+    <img class="company-photo" src="{base}{versioned("assets/film/harbour.webp")}" width="1376" height="768" alt="" fetchpriority="high">
     <section class="section company-section" aria-labelledby="company-title">
       <div class="editorial-split">
         <h2 id="company-title">{copy["company_title"]}</h2>
@@ -885,10 +916,7 @@ def about(locale, here, notes):
     <section class="section founder-section" aria-labelledby="founder-title">
       <div class="editorial-split">
         <h2 id="founder-title">{copy["founder"]}</h2>
-        <div>
-          <p>{copy["founder_intro"]}</p>
-          <a class="text-link" href="{GITHUB}">{copy["github"]} <span aria-hidden="true">↗</span></a>
-        </div>
+        <p>{copy["founder_intro"]}</p>
       </div>
       <div class="section-header">
         <h3 id="work-title">{copy["work"]}</h3>
@@ -955,8 +983,8 @@ def structured_data(locale, path, canonical, image_url, report):
         "email": CONTACT,
         "description": re.sub(r"<[^>]+>", "", COPY["en"]["alpha"]["intro"]),
         "address": {"@type": "PostalAddress", **ADDRESS},
-        "sameAs": [url for _, url in ORG_PROFILES],
-        "founder": {"@type": "Person", "name": "Neo", "url": GITHUB},
+        "sameAs": ["https://github.com/AlephTX"],
+        "founder": {"@type": "Person", "name": "Neo", "url": f"{SITE_URL}/about/", "sameAs": [GITHUB]},
     }
     graph = [
         organization,
@@ -969,13 +997,23 @@ def structured_data(locale, path, canonical, image_url, report):
             "publisher": {"@id": f"{SITE_URL}/#organization"},
         },
     ]
+    if path == "about/":
+        graph.append({
+            "@type": "AboutPage",
+            "url": canonical,
+            "name": COPY[locale]["about"]["title"],
+            "inLanguage": lang,
+            "mainEntity": {"@id": organization["@id"]},
+            "about": organization["founder"],
+            "isPartOf": {"@id": f"{SITE_URL}/#website"},
+        })
     if not path:
         film = COPY[locale]["alpha"]["film"]
         graph.append({
             "@type": "VideoObject",
             "name": film["name"],
             "description": film["description"],
-            "thumbnailUrl": image_url,
+            "thumbnailUrl": f"{SITE_URL}/{versioned(FILM_POSTER)}",
             "contentUrl": f"{SITE_URL}/{versioned('assets/film/alphawink-en.mp4')}",
             "uploadDate": "2026-12-16",
             "duration": "PT30S",
@@ -1040,7 +1078,7 @@ def write_page(locale, path, name, description, body, *, redirect=None, title=No
         for page in LEGAL_ROUTES
     )
     profiles = " · ".join(
-        f'<a href="{url}">{label} <span aria-hidden="true">↗</span></a>' for label, url in ORG_PROFILES
+        f'<a href="{url}">{label} <span aria-hidden="true">↗</span></a>' for label, url in FOOTER_PROFILES
     )
     canonical = f"{SITE_URL}/{route}"
     page_title = title or f"{name} / AlphaWink"
@@ -1060,7 +1098,9 @@ def write_page(locale, path, name, description, body, *, redirect=None, title=No
     head_links = f'\n  <link rel="canonical" href="{canonical}">{alternates}' if not not_found else ""
     meta_description = escape(description, quote=True)
     og_locale = "zh_CN" if locale == "zh" else "en_US"
-    image_url = f"{SITE_URL}/{report_cover(report) if report else versioned(OG_IMAGE)}"
+    image = report_cover(report) if report else versioned(f"assets/share-{locale}.png")
+    image_url = f"{SITE_URL}/{image}"
+    image_alt = name if report else copy["alpha"]["title_tag"]
     width, height = (880, 580) if report else (1200, 630)
     robots = "" if indexed else '\n  <meta name="robots" content="noindex, follow">'
     social = f"""
@@ -1070,9 +1110,11 @@ def write_page(locale, path, name, description, body, *, redirect=None, title=No
   <meta property="og:description" content="{meta_description}">
   <meta property="og:url" content="{canonical}">
   <meta property="og:image" content="{image_url}">
+  <meta property="og:image:alt" content="{escape(image_alt, quote=True)}">
   <meta property="og:image:width" content="{width}">
   <meta property="og:image:height" content="{height}">
   <meta property="og:locale" content="{og_locale}">
+  <meta property="og:locale:alternate" content="{"en_US" if locale == "zh" else "zh_CN"}">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{structured_data(locale, path, canonical, image_url, report)}</script>""" if indexed else ""
     html = f"""<!-- Copyright 2025 vimday; SPDX-License-Identifier: Apache-2.0 -->
@@ -1146,6 +1188,7 @@ def write_page(locale, path, name, description, body, *, redirect=None, title=No
 </body>
 </html>
 """
+    html = re.sub(r" +$", "", html, flags=re.MULTILINE)
     if not_found:
         (ROOT / "404.html").write_text(html, encoding="utf-8")
         return
@@ -1213,6 +1256,7 @@ def write_crawler_files():
 
 
 if __name__ == "__main__":
+    (ROOT / "assets" / "wink.svg").write_text(engraving(), encoding="utf-8")
     notes = read_notes()
     reports = read_reports()
     market_notes = [note for note in notes if note["category"] != "data"]

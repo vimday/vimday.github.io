@@ -7,9 +7,8 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.font_manager import FontProperties
 import numpy as np
-
+from matplotlib.font_manager import FontProperties
 
 OUTPUT = Path(__file__).resolve().parents[1] / "assets" / "research"
 PAPER = "#eee8dd"

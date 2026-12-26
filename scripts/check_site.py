@@ -57,6 +57,9 @@ class Page(HTMLParser):
                 self.refs.append((line, content.partition("url=")[2]))
             if a.get("property") == "og:image":
                 self.refs.append((line, content))
+        for key in ("for", "aria-controls", "aria-labelledby", "aria-describedby"):
+            for target in a.get(key, "").split():
+                self.refs.append((line, f"#{target}"))
         for key in ("href", "src", "data-wide", "data-small", "poster"):
             if key in a:
                 self.refs.append((line, a[key]))

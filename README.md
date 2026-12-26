@@ -1,8 +1,7 @@
 # AlphaWink
 
-AlphaWink publishes research reports, short notes, product architecture, and an engineering
-profile on About. English pages live at the site root and Simplified Chinese pages under
-`/zh/`.
+Neo’s site for AlphaWink projects, market research and engineering notes.
+English pages live at the site root and Simplified Chinese pages under `/zh/`.
 
 Add notes to `opportunities.json`. Each entry has a stable `id` for links, a
 `date` (YYYY-MM-DD), a `category` (`markets`, `data`, or `tools`), an HTTPS
@@ -48,6 +47,24 @@ in `assets/site.css`. Keep the SVG's standalone color fallbacks in sync.
 After a change, run `python3 scripts/build_icons.py` with ImageMagick 7 and
 then `python3 scripts/build.py` to refresh references on both language sites.
 
+## Homepage and product examples
+
+The build draws `assets/wink.svg` from `scripts/engraving.py`. The red pupil
+and pointer response live in the homepage styles and `assets/brand.js`.
+After changing the hero, run `python3 scripts/build_share.py` with the Python
+Playwright package and Chrome installed, then rebuild the site. The two
+1200 × 630 previews are committed so routine builds only need Python.
+
+`scripts/examples.py` pairs each demonstration with a pinned public source.
+When refreshing the fixtures, check both queue assumptions for the same
+portfolio, the protocol fee and fixed snapshot for the routing study, and
+all six shot boundaries at 24 fps. Update the repository counts and the
+snapshot date together. Label work that is only in the studio build.
+
+Try each option with the arrow keys and switch languages from the footer.
+The selected reading should stay visible. Without JavaScript, all examples
+still work through native radio buttons.
+
 ## Homepage film
 
 Both homepages play the same 30-second English film. Alpha Movie uses one
@@ -61,7 +78,7 @@ and [L2 planning](https://github.com/AlephTX/aleph-tx/blob/295741b34175d5d020a9c
 release benchmarks. Timing excludes network and exchange processing.
 The Oasis Agent block check uses a simulated example.
 
-Keep the two English MP4 files, posters, product plates and share image in
+Keep the two English MP4 files, posters, product plates and video thumbnail in
 `assets/film/`. Rebuild after replacing assets to update the cache keys.
 Update the English and Chinese transcripts and VideoObject in
 `scripts/build.py` when the edit changes. Keep production sources, audio

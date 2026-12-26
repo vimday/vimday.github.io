@@ -73,11 +73,33 @@ document.fonts.ready.then(scheduleRender);
 
 const language = document.querySelector(".footer .language");
 function syncLocation() {
-  language.hash = document.getElementById(location.hash.slice(1)) ? location.hash : "";
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches(".choice")) target.checked = true;
+  language.hash = target ? location.hash : "";
 }
 syncLocation();
 window.addEventListener("hashchange", syncLocation);
-window.addEventListener("pageshow", syncLocation);
+// A click on the already selected example should also preserve its place.
+document.querySelector(".product-list")?.addEventListener("click", event => {
+  if (event.target.matches(".choice")) language.hash = event.target.id;
+});
+
+const intro = document.querySelector(".home-intro");
+if (intro) {
+  const engraving = intro.querySelector(".engraving");
+  function look(x, y) {
+    engraving.style.setProperty("--eye-x", x * 14 + "%");
+    engraving.style.setProperty("--eye-y", y * 7 + "%");
+    engraving.style.setProperty("--tilt", x * 3 + "deg");
+  }
+  intro.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse" || reducedMotion.matches) return;
+    const rect = engraving.getBoundingClientRect();
+    look(Math.tanh(2 * (event.clientX - rect.left) / rect.width - 1),
+         Math.tanh(2 * (event.clientY - rect.top) / rect.height - 1));
+  });
+  intro.addEventListener("pointerleave", () => look(0, 0));
+}
 
 const menu = header.querySelector(".menu-toggle");
 const expanded = () => menu.getAttribute("aria-expanded") === "true";
